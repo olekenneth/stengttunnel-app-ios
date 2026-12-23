@@ -13,6 +13,7 @@ struct MapView: View {
     var roads: [Road]
     let locationManager = LocationManager.shared
     let storeManager = StoreManager.shared
+    @ObservedObject private var consent = ConsentManager.shared
     
     @State private var selectedMarker: String?
     @State private var selectedRoad: Road?
@@ -53,7 +54,7 @@ struct MapView: View {
             }
             .safeAreaInset(edge: .bottom) {
                 VStack {
-                    if !storeManager.subscriptionActive {
+                    if !storeManager.subscriptionActive && consent.canShowAds {
                         BannerView(adSize: adSize).frame(width: adSize.size.width, height: adSize.size.height)
                     }
                     if let road = selectedRoad {

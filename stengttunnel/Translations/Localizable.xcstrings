@@ -11,6 +11,16 @@
         }
       }
     },
+    "Ad privacy choices" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personvernvalg for annonser"
+          }
+        }
+      }
+    },
     "%lld km" : {
       "localizations" : {
         "nb" : {
@@ -41,12 +51,12 @@
         }
       }
     },
-    "By using this app, you agree to the [Apple Standard End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) and Stengt tunnels [privacy policy](https://stengttunnel.no/privacy-policy)." : {
+    "By using this app, you agree to the [Apple Standard End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) and Stengt tunnels [privacy policy](https://stengttunnel.no/personvern)." : {
       "localizations" : {
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ved å bruke denne appen godtar du [Apples standard sluttbrukeravtale (EULA)](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) og Stengt tunnels [privacy policy](https://stengttunnel.no/privacy-policy)."
+            "value" : "Ved å bruke denne appen godtar du [Apples standard sluttbrukeravtale (EULA)](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) og Stengt tunnels [personvernerklæring](https://stengttunnel.no/personvern)."
           }
         }
       }
