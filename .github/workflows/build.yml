@@ -5,12 +5,16 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
+    # Intel for now: the arm64 runners had no capacity. Switch back to macos-latest later.
     runs-on: macos-15-intel
     timeout-minutes: 30
 
