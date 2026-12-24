@@ -44,7 +44,7 @@ final class ConsentManager: ObservableObject {
 
     /// Safe to call often. Does nothing for subscribers, who see no ads.
     func gatherIfNeeded() {
-        guard plus.hasValidated, !plus.isActive else { return }
+        guard plus.hasValidated, !plus.isActive, !DebugLaunch.noAds else { return }
         guard !isGathering else { return }
         guard !hasGathered else {
             continueIfAllowed()

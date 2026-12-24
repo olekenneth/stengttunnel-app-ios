@@ -477,6 +477,17 @@
         }
       }
     },
+    "No new closures right now." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen nye stenginger akkurat nå."
+          }
+        }
+      }
+    },
     "No reported closures" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -506,17 +517,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ingen lagrede tunneler"
-          }
-        }
-      }
-    },
-    "No tunnels are reported closed right now." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ingen tunneler er meldt stengt akkurat nå."
           }
         }
       }
@@ -1079,6 +1079,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abonnementet fornyes automatisk til du sier det opp i App Store-kontoen din."
+          }
+        }
+      }
+    },
+    "The whole tunnel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hele tunnelen"
           }
         }
       }

@@ -64,6 +64,7 @@ struct HomeView: View {
                 PlusSheet()
             }
         }
+        .tint(Theme.onSky)
     }
 
     // MARK: - Home
@@ -167,7 +168,7 @@ struct HomeView: View {
         if store.snapshot != nil {
             Section {
                 if closed.fresh.isEmpty {
-                    Text("No tunnels are reported closed right now.")
+                    Text("No new closures right now.")
                         .font(.subheadline)
                         .foregroundStyle(Theme.muted)
                         .plainRow()

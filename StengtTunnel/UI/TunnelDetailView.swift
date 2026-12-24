@@ -37,6 +37,9 @@ struct TunnelDetailView: View {
                     reportNote(status)
                 }
 
+                if status.isClosed {
+                    ongoing
+                }
                 messages
                 planned
                 about
@@ -103,6 +106,45 @@ struct TunnelDetailView: View {
                 RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
                     .strokeBorder(Theme.crowd, style: StrokeStyle(lineWidth: 2, dash: [6, 4]))
             )
+    }
+
+    // MARK: - What is closed now
+
+    @ViewBuilder
+    private var ongoing: some View {
+        let events = (store.now(for: slug)?.open ?? []).filter { $0.start <= store.clock }
+        if !events.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Closed now")
+                    .font(.title3.weight(.heavy))
+                ForEach(Array(events.enumerated()), id: \.offset) { _, event in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(headline(event))
+                            .font(.subheadline.weight(.bold))
+                            .monospacedDigit()
+                        if let comment = event.comment ?? event.causeLabel, !comment.isEmpty {
+                            Text(comment)
+                                .font(.subheadline)
+                                .foregroundStyle(Theme.muted)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+            }
+            .foregroundStyle(Theme.text)
+            .card()
+        }
+    }
+
+    /// "Ett løp, i retning mot Larvik · siden 1. september"
+    private func headline(_ event: OpenEvent) -> String {
+        var what = event.scope == "tube"
+            ? NSLocalizedString("One tube", comment: "The part of a tunnel that is closed")
+            : NSLocalizedString("The whole tunnel", comment: "The part of a tunnel that is closed")
+        if let direction = event.directionText, !direction.isEmpty {
+            what += ", " + direction
+        }
+        return what + " · " + StatusText.current.sinceText(event.start, now: store.clock)
     }
 
     // MARK: - Messages from Statens vegvesen

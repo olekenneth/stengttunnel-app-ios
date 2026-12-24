@@ -18,7 +18,7 @@ struct MapScreen: View {
         span: MKCoordinateSpan(latitudeDelta: 0.9, longitudeDelta: 0.9))
 
     /// More markers than this at once makes the map slow and unreadable.
-    private static let maxMarkers = 120
+    private static let maxMarkers = 80
 
     @State private var position = MapCameraPosition.userLocation(fallback: .region(MapScreen.fallback))
     @State private var region = MapScreen.fallback
@@ -59,6 +59,7 @@ struct MapScreen: View {
             }
             .toolbar(.hidden, for: .navigationBar)
         }
+        .tint(Theme.onSky)
         .onAppear {
             LocationManager.shared.updateLocation()
         }
@@ -74,10 +75,12 @@ struct MapScreen: View {
         }
         if inside.count > Self.maxMarkers {
             let center = region.center
-            func distance(_ tunnel: Tunnel) -> Double {
-                Geo.distance(lat1: center.latitude, lon1: center.longitude, lat2: tunnel.lat ?? 0, lon2: tunnel.lon ?? 0)
+            // With Stengt tunnel+ the ones that are not open are never left out.
+            func rank(_ tunnel: Tunnel) -> Double {
+                let distance = Geo.distance(lat1: center.latitude, lon1: center.longitude, lat2: tunnel.lat ?? 0, lon2: tunnel.lon ?? 0)
+                return plus.isActive && store.now(for: tunnel.slug) != nil && store.status(for: tunnel.slug).kind != .open ? -1 / (1 + distance) : distance
             }
-            inside = Array(inside.sorted { distance($0) < distance($1) }.prefix(Self.maxMarkers))
+            inside = Array(inside.map { (tunnel: $0, rank: rank($0)) }.sorted { $0.rank < $1.rank }.prefix(Self.maxMarkers).map(\.tunnel))
         }
         // The selected one stays on the map also when it is among those left out.
         if let slug = selected, !inside.contains(where: { $0.slug == slug }), let tunnel = store.tunnel(slug), tunnel.lat != nil {
@@ -86,7 +89,7 @@ struct MapScreen: View {
         return inside
     }
 
-    /// With Stengt tunnel+ the markers show the status. Without, they are all alike.
+    /// With Stengt tunnel+ the markers of tunnels that are closed, or about to close, stand out. Without, they are all alike.
     private func tint(_ tunnel: Tunnel) -> Color {
         guard plus.isActive else { return Theme.skyTop }
         let status = store.status(for: tunnel.slug)
@@ -94,7 +97,7 @@ struct MapScreen: View {
         case .closed, .partial, .soon, .crowd:
             return Theme.tint(status.kind)
         default:
-            return Theme.tint(.open)
+            return Theme.skyTop
         }
     }
 }

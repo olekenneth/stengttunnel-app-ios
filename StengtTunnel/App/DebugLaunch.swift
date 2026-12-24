@@ -8,6 +8,7 @@
 //      -startTunnel <slug>         open on a tunnel's own screen
 //      -startSearch <text>         open with a search
 //      -debugPlus YES              behave as with Stengt tunnel+
+//      -debugNoAds YES             no consent form and no ads
 //
 
 import Foundation
@@ -18,10 +19,12 @@ enum DebugLaunch {
     static var tunnel: String? { UserDefaults.standard.string(forKey: "startTunnel") }
     static var search: String? { UserDefaults.standard.string(forKey: "startSearch") }
     static var plus: Bool { UserDefaults.standard.bool(forKey: "debugPlus") }
+    static var noAds: Bool { UserDefaults.standard.bool(forKey: "debugNoAds") }
 #else
     static let tab = 0
     static let tunnel: String? = nil
     static let search: String? = nil
     static let plus = false
+    static let noAds = false
 #endif
 }
