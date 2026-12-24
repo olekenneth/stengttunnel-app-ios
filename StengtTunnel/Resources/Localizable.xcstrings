@@ -1,0 +1,1286 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ at %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ at %2$@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kl. %2$@"
+          }
+        }
+      }
+    },
+    "%@ is closed (%@)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ is closed (%2$@)"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ er stengt (kl. %2$@)"
+          }
+        }
+      }
+    },
+    "%@ is open (%@)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ is open (%2$@)"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ er åpen (kl. %2$@)"
+          }
+        }
+      }
+    },
+    "%@ is partly closed (%@)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ is partly closed (%2$@)"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ er delvis stengt (kl. %2$@)"
+          }
+        }
+      }
+    },
+    "%lld road users report that the tunnel is closed (last at %@). Not confirmed by Statens vegvesen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld road users report that the tunnel is closed (last at %2$@). Not confirmed by Statens vegvesen."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld trafikanter melder at tunnelen er stengt (siste kl. %2$@). Ikke bekreftet av Statens vegvesen."
+          }
+        }
+      }
+    },
+    "%lld road users report that the tunnel is closed. Not confirmed by Statens vegvesen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld trafikanter melder at tunnelen er stengt. Ikke bekreftet av Statens vegvesen."
+          }
+        }
+      }
+    },
+    "About the tunnel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om tunnelen"
+          }
+        }
+      }
+    },
+    "Ad privacy choices" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personvernvalg for annonser"
+          }
+        }
+      }
+    },
+    "All your tunnels at once" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle tunnelene dine samtidig"
+          }
+        }
+      }
+    },
+    "Allow access to your location in Settings to sort by distance." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gi tilgang til posisjonen din i Innstillinger for å sortere etter avstand."
+          }
+        }
+      }
+    },
+    "Buy Stengt tunnel+" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kjøp Stengt tunnel+"
+          }
+        }
+      }
+    },
+    "By using this app, you agree to the [Apple Standard End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) and Stengt tunnels [privacy policy](https://stengttunnel.no/personvern)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ved å bruke denne appen godtar du [Apples standard sluttbrukeravtale (EULA)](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) og Stengt tunnels [personvernerklæring](https://stengttunnel.no/personvern)."
+          }
+        }
+      }
+    },
+    "checking …" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sjekker …"
+          }
+        }
+      }
+    },
+    "clock %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kl. %@"
+          }
+        }
+      }
+    },
+    "Closed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stengt"
+          }
+        }
+      }
+    },
+    "Closed for short periods" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stengt i korte perioder"
+          }
+        }
+      }
+    },
+    "Closed for short periods from %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stengt i korte perioder fra %@"
+          }
+        }
+      }
+    },
+    "Closed for short periods until %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stengt i korte perioder til %@"
+          }
+        }
+      }
+    },
+    "Closed now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stengt nå"
+          }
+        }
+      }
+    },
+    "Closes %@ (planned)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stenger %@ (planlagt)"
+          }
+        }
+      }
+    },
+    "Closing soon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stenger snart"
+          }
+        }
+      }
+    },
+    "Could not load the tunnels. Pull down to try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunne ikke hente tunnelene. Dra ned for å prøve igjen."
+          }
+        }
+      }
+    },
+    "day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dag"
+          }
+        }
+      }
+    },
+    "Distance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avstand"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ferdig"
+          }
+        }
+      }
+    },
+    "end time not given" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sluttid ikke oppgitt"
+          }
+        }
+      }
+    },
+    "Get Stengt tunnel+" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Få Stengt tunnel+"
+          }
+        }
+      }
+    },
+    "Is %@ closed?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er %@ stengt?"
+          }
+        }
+      }
+    },
+    "Length" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lengde"
+          }
+        }
+      }
+    },
+    "Loading status …" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henter status …"
+          }
+        }
+      }
+    },
+    "Loading tunnels. Please wait..." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laster tunneler. Vennligst vent..."
+          }
+        }
+      }
+    },
+    "Long-term closures, winter closures and roadworks (%lld)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langvarig stengt, vinterstengt og veiarbeid (%lld)"
+          }
+        }
+      }
+    },
+    "Map" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kart"
+          }
+        }
+      }
+    },
+    "Messages from Statens vegvesen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meldinger fra Statens vegvesen"
+          }
+        }
+      }
+    },
+    "month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "måned"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navn"
+          }
+        }
+      }
+    },
+    "Next planned closure %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neste planlagte stenging %@"
+          }
+        }
+      }
+    },
+    "No ads" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen reklame"
+          }
+        }
+      }
+    },
+    "No ads anywhere in the app." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen annonser i appen."
+          }
+        }
+      }
+    },
+    "No ads, and all your tunnels at once." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen reklame, og alle tunnelene dine samtidig."
+          }
+        }
+      }
+    },
+    "No reported closures" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen meldte stenginger"
+          }
+        }
+      }
+    },
+    "No result" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen resultat"
+          }
+        }
+      }
+    },
+    "No saved tunnels" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen lagrede tunneler"
+          }
+        }
+      }
+    },
+    "No tunnels are reported closed right now." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen tunneler er meldt stengt akkurat nå."
+          }
+        }
+      }
+    },
+    "Not an official service. The status is derived from Statens vegvesen's traffic messages. Follow the signs and signals on the road." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke en offisiell tjeneste. Statusen er utledet fra Statens vegvesens trafikkmeldinger. Følg skilt og signaler på veien."
+          }
+        }
+      }
+    },
+    "OK" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "One tube" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ett løp"
+          }
+        }
+      }
+    },
+    "One tube closed, %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ett løp stengt, %@"
+          }
+        }
+      }
+    },
+    "One tube closes %@ (planned)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ett løp stenger %@ (planlagt)"
+          }
+        }
+      }
+    },
+    "One tube or one direction closed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ett løp eller én retning stengt"
+          }
+        }
+      }
+    },
+    "Open" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpen"
+          }
+        }
+      }
+    },
+    "Opened" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpnet"
+          }
+        }
+      }
+    },
+    "overnight at %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "i natt kl. %@"
+          }
+        }
+      }
+    },
+    "Partly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delvis"
+          }
+        }
+      }
+    },
+    "Partly closed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delvis stengt"
+          }
+        }
+      }
+    },
+    "Place" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sted"
+          }
+        }
+      }
+    },
+    "Planned closures" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planlagte stenginger"
+          }
+        }
+      }
+    },
+    "Possibly closed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kanskje stengt"
+          }
+        }
+      }
+    },
+    "Probably closed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trolig stengt"
+          }
+        }
+      }
+    },
+    "Remove from your tunnels" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fjern fra tunnelene dine"
+          }
+        }
+      }
+    },
+    "Reported by %lld road users · not confirmed by Statens vegvesen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meldt av %lld trafikanter · ikke bekreftet av Statens vegvesen"
+          }
+        }
+      }
+    },
+    "Reported closed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meldt stengt"
+          }
+        }
+      }
+    },
+    "Restore purchase" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gjenopprett kjøp"
+          }
+        }
+      }
+    },
+    "Road" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vei"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagre"
+          }
+        }
+      }
+    },
+    "Save a tunnel in the app on your phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagre en tunnel i appen på telefonen."
+          }
+        }
+      }
+    },
+    "Save as many tunnels as you like and see the status of all of them. Without Stengt tunnel+ you can have one." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagre så mange tunneler du vil, og se status for alle. Uten Stengt tunnel+ kan du ha én."
+          }
+        }
+      }
+    },
+    "Save to your tunnels" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagre i tunnelene dine"
+          }
+        }
+      }
+    },
+    "Saved" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagret"
+          }
+        }
+      }
+    },
+    "Search for a tunnel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Søk etter tunnel"
+          }
+        }
+      }
+    },
+    "Search for a tunnel and tap the star to see its status here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Søk etter en tunnel og trykk på stjernen for å se statusen her."
+          }
+        }
+      }
+    },
+    "See what is closed now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se hva som er stengt nå"
+          }
+        }
+      }
+    },
+    "See what is closed now with Stengt tunnel+" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se hva som er stengt nå med Stengt tunnel+"
+          }
+        }
+      }
+    },
+    "See which tunnels are closed with **Stengt tunnel+**" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se hvilke tunneler som er stengt med **Stengt tunnel+**"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Del"
+          }
+        }
+      }
+    },
+    "Short closures" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korte stenginger"
+          }
+        }
+      }
+    },
+    "since %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "siden kl. %@"
+          }
+        }
+      }
+    },
+    "since date %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "since %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "siden %@"
+          }
+        }
+      }
+    },
+    "since last night %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "siden i natt kl. %@"
+          }
+        }
+      }
+    },
+    "since yesterday %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "siden i går kl. %@"
+          }
+        }
+      }
+    },
+    "Sort by" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorter etter"
+          }
+        }
+      }
+    },
+    "Statens vegvesen has problems. No new traffic messages since %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statens vegvesen har problemer. Ingen nye trafikkmeldinger siden %@."
+          }
+        }
+      }
+    },
+    "Status as of %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status per %@"
+          }
+        }
+      }
+    },
+    "Status for %lld tunnels in Norway, from Statens vegvesen's messages." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status for %lld tunneler i Norge, fra Statens vegvesens meldinger."
+          }
+        }
+      }
+    },
+    "Stengt tunnel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stengt tunnel"
+          }
+        }
+      }
+    },
+    "Stengt tunnel+" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stengt tunnel+"
+          }
+        }
+      }
+    },
+    "Stengt tunnel+ has no ads and shows all your tunnels" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stengt tunnel+ er uten annonser og viser alle tunnelene dine"
+          }
+        }
+      }
+    },
+    "Subscribe for %@ every %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscribe for %1$@ every %2$@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonner for %1$@ hver %2$@"
+          }
+        }
+      }
+    },
+    "Thank you for subscribing to Stengt tunnel+" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Takk for at du abonnerer på Stengt tunnel+"
+          }
+        }
+      }
+    },
+    "The list of closed tunnels, the status in the search and on the map." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listen over stengte tunneler, status i søket og på kartet."
+          }
+        }
+      }
+    },
+    "The purchase failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kjøpet ble ikke gjennomført"
+          }
+        }
+      }
+    },
+    "The status is shown with Stengt tunnel+" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status vises med Stengt tunnel+"
+          }
+        }
+      }
+    },
+    "The status of each tunnel is free, and stays free, on the tunnel's own screen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status for hver enkelt tunnel er og blir gratis på tunnelens egen side."
+          }
+        }
+      }
+    },
+    "The subscription renews automatically until you cancel it in your App Store account." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnementet fornyes automatisk til du sier det opp i App Store-kontoen din."
+          }
+        }
+      }
+    },
+    "then one tube closed until %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deretter ett løp stengt til %@"
+          }
+        }
+      }
+    },
+    "then the whole tunnel closed until %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deretter hele tunnelen stengt til %@"
+          }
+        }
+      }
+    },
+    "today at %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "i dag kl. %@"
+          }
+        }
+      }
+    },
+    "tomorrow at %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "i morgen kl. %@"
+          }
+        }
+      }
+    },
+    "tonight at %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "i kveld kl. %@"
+          }
+        }
+      }
+    },
+    "Traffic light showing green" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trafikklys som viser grønt lys"
+          }
+        }
+      }
+    },
+    "Traffic light showing red" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trafikklys som viser rødt lys"
+          }
+        }
+      }
+    },
+    "Traffic light showing yellow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trafikklys som viser gult lys"
+          }
+        }
+      }
+    },
+    "Traffic light with no light" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trafikklys uten lys"
+          }
+        }
+      }
+    },
+    "Try again in a moment." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prøv igjen om litt."
+          }
+        }
+      }
+    },
+    "Tunnels" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunneler"
+          }
+        }
+      }
+    },
+    "Unknown status" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukjent status"
+          }
+        }
+      }
+    },
+    "until about %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "til ca. %@"
+          }
+        }
+      }
+    },
+    "Want to get rid of ads? Get Stengt tunnel+" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vil du slippe annonser? Kjøp Stengt tunnel+"
+          }
+        }
+      }
+    },
+    "week" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "uke"
+          }
+        }
+      }
+    },
+    "year" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "år"
+          }
+        }
+      }
+    },
+    "You see the first tunnel in the list. See all %lld at once with **Stengt tunnel+**" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du ser den første tunnelen i listen. Se alle %lld samtidig med **Stengt tunnel+**"
+          }
+        }
+      }
+    },
+    "Your tunnels" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dine tunneler"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
