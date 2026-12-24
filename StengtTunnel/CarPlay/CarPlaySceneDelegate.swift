@@ -10,7 +10,7 @@ import Combine
 import Foundation
 
 @MainActor
-class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
+class CarPlaySceneDelegate: UIResponder, @preconcurrency CPTemplateApplicationSceneDelegate {
     private let store = TunnelStore.shared
     private let favorites = FavoriteStore.shared
     private let plus = PlusStore.shared
