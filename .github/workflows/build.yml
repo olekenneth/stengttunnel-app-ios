@@ -89,6 +89,19 @@ jobs:
         xcrun simctl ui "$device" appearance dark
         shoot home-dark -debugNoAds YES
 
+    - name: Build as for release
+      run: |
+        set -o pipefail
+        xcodebuild build \
+          -project Stengttunnel.xcodeproj \
+          -scheme "Stengt tunnel" \
+          -configuration Release \
+          -destination "generic/platform=iOS Simulator" \
+          -skipPackagePluginValidation \
+          -derivedDataPath build \
+          CODE_SIGNING_ALLOWED=NO \
+          | tail -n 200
+
     - name: Keep the screenshots
       if: always()
       uses: actions/upload-artifact@v4
