@@ -55,6 +55,9 @@ final class PlusStore: ObservableObject {
                 active = true
             }
         }
+        if DebugLaunch.plus {
+            active = true
+        }
         isActive = active
         hasValidated = true
     }

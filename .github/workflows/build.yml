@@ -66,16 +66,32 @@ jobs:
          {"id":"6F1B2C5E-93B6-4C3B-8F6B-3B0B6D0E2A13","roadName":"Lærdalstunnelen","urlFriendly":"laerdalstunnelen"}]
         JSON
 
+        xcrun simctl privacy "$device" grant location "$bundle"
+        xcrun simctl location "$device" set 59.9139,10.7522
         mkdir -p screenshots
-        xcrun simctl launch "$device" "$bundle" -AppleLanguages "(nb)" -AppleLocale nb_NO
-        sleep 40
-        xcrun simctl io "$device" screenshot screenshots/home-light.png
-        xcrun simctl ui "$device" appearance dark
-        sleep 10
-        xcrun simctl io "$device" screenshot screenshots/home-dark.png
 
-        # Still running after a minute: it did not crash at launch.
-        pgrep -f "Stengt tunnel.app/Stengt tunnel" > /dev/null
+        # Launches with the given arguments, waits, takes a screenshot and checks that the app still runs.
+        shoot() {
+          name=$1; shift
+          xcrun simctl terminate "$device" "$bundle" 2>/dev/null || true
+          xcrun simctl launch "$device" "$bundle" -AppleLanguages "(nb)" -AppleLocale nb_NO "$@"
+          sleep 25
+          xcrun simctl io "$device" screenshot "screenshots/$name.png"
+          pgrep -f "Stengt tunnel.app/Stengt tunnel" > /dev/null
+        }
+
+        shoot home
+        shoot tunnel-closed -startTunnel hammersborgtunnelen
+        shoot tunnel-open -startTunnel laerdalstunnelen
+        shoot search -startSearch oslo
+        shoot map -startTab 1
+        shoot plus -startTab 2
+        shoot home-with-plus -debugPlus YES
+        shoot search-with-plus -debugPlus YES -startSearch tunnelen
+        shoot map-with-plus -debugPlus YES -startTab 1
+        xcrun simctl ui "$device" appearance dark
+        shoot home-dark
+        shoot tunnel-dark -startTunnel bambletunnelen
 
     - name: Keep the screenshots
       if: always()

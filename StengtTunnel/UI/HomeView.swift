@@ -17,14 +17,15 @@ struct HomeView: View {
     @ObservedObject private var plus = PlusStore.shared
     @ObservedObject private var location = LocationManager.shared
 
-    @State private var searchText = ""
+    @State private var path: [String] = DebugLaunch.tunnel.map { [$0] } ?? []
+    @State private var searchText = DebugLaunch.search ?? ""
     @State private var isSearching = false
     @State private var sort = SortOption.name
     @State private var showPlus = false
     @State private var showLong = false
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 if isSearching || !searchText.isEmpty {
                     searchResults
@@ -45,6 +46,9 @@ struct HomeView: View {
             .autocorrectionDisabled()
             .refreshable {
                 await store.refresh()
+            }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                LaneDivider()
             }
             .toolbar {
                 if favorites.favorites.count > 1 && !isSearching {
@@ -67,10 +71,6 @@ struct HomeView: View {
     @ViewBuilder
     private var home: some View {
         Section {
-            LaneDivider()
-                .listRowInsets(EdgeInsets())
-                .listRowSeparator(.hidden)
-                .listRowBackground(Color.clear)
             if !store.tunnels.isEmpty {
                 Text(String(format: NSLocalizedString("Status for %lld tunnels in Norway, from Statens vegvesen's messages.", comment: "Introduction"), store.tunnels.count))
                     .font(.subheadline)

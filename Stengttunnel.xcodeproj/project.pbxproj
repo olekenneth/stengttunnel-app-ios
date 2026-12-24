@@ -11,6 +11,7 @@
 		1D880227BF73F248E3EDBB81 /* MapScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF1F6324CAF56B77A86AD837 /* MapScreen.swift */; };
 		2B685FFEC60BD8B46CDC6A65 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C0F51078F1694AA23BB01EE0 /* Assets.xcassets */; };
 		30CC235C8F2CA36507F54BC3 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7EA31BC8FA3E4B8895DBE5 /* HomeView.swift */; };
+		3939408ED078760931B82686 /* DebugLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97329D8B0B7532A31FF0990B /* DebugLaunch.swift */; };
 		3A50C68123F05DC657DE6FDA /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1148132EFB0BDBEE505E8B /* Theme.swift */; };
 		4F0141F38F3A7279713E1E83 /* PlusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB925F6C38F735DC25662564 /* PlusView.swift */; };
 		527DF32CE714599D219BC02D /* CarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AC4C050BA8F02F4ED696B40 /* CarPlaySceneDelegate.swift */; };
@@ -60,6 +61,7 @@
 		7AC1D54211D3A7E24ABD41E7 /* TrafficLight.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrafficLight.swift; sourceTree = "<group>"; };
 		7D7EA31BC8FA3E4B8895DBE5 /* HomeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		9393CFAD01055999AB5D53CD /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		97329D8B0B7532A31FF0990B /* DebugLaunch.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DebugLaunch.swift; sourceTree = "<group>"; };
 		A18A9E6580C77C6C5E11A8D8 /* Models.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		AB925F6C38F735DC25662564 /* PlusView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlusView.swift; sourceTree = "<group>"; };
 		B0091CF42C49B1B100AAB060 /* swift-package-manager-google-mobile-ads */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = "swift-package-manager-google-mobile-ads"; path = "/Users/olekenneth/Library/Developer/Xcode/DerivedData/Stengt_Tunnel-duwtnpagzamklmfczdefsimwbqpq/SourcePackages/checkouts/swift-package-manager-google-mobile-ads"; sourceTree = "<absolute>"; };
@@ -117,6 +119,7 @@
 		0D40856E2391B23243903A64 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				97329D8B0B7532A31FF0990B /* DebugLaunch.swift */,
 				39EEEE656627B4B12E0F422A /* StengtTunnelApp.swift */,
 			);
 			name = App;
@@ -327,6 +330,7 @@
 				3A50C68123F05DC657DE6FDA /* Theme.swift in Sources */,
 				DFF485FB36C3096C97E34DCF /* TrafficLight.swift in Sources */,
 				F690A3FA87B4D5A7E24CA4D1 /* TunnelDetailView.swift in Sources */,
+				3939408ED078760931B82686 /* DebugLaunch.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

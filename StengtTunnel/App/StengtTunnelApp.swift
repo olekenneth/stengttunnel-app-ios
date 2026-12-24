@@ -30,17 +30,21 @@ struct StengtTunnelApp: App {
 struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @ObservedObject private var consent = ConsentManager.shared
+    @State private var tab = DebugLaunch.tab
 
     var body: some View {
-        TabView {
+        TabView(selection: $tab) {
             HomeView()
                 .tabItem { Label("Tunnels", systemImage: "list.dash") }
+                .tag(0)
 
             MapScreen()
                 .tabItem { Label("Map", systemImage: "map") }
+                .tag(1)
 
             PlusTab()
                 .tabItem { Label("Stengt tunnel+", systemImage: "plus.circle") }
+                .tag(2)
         }
         .tint(Theme.link)
         .onChange(of: scenePhase) { _, phase in
