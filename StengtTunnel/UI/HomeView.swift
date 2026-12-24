@@ -27,7 +27,7 @@ struct HomeView: View {
     var body: some View {
         NavigationStack(path: $path) {
             List {
-                if isSearching || !searchText.isEmpty {
+                if showsSearch {
                     searchResults
                 } else {
                     home
@@ -51,7 +51,7 @@ struct HomeView: View {
                 LaneDivider()
             }
             .toolbar {
-                if favorites.favorites.count > 1 && !isSearching {
+                if favorites.favorites.count > 1 && !showsSearch {
                     ToolbarItem(placement: .topBarTrailing) {
                         EditButton()
                     }
@@ -65,6 +65,10 @@ struct HomeView: View {
             }
         }
         .tint(Theme.onSky)
+    }
+
+    private var showsSearch: Bool {
+        isSearching || !searchText.isEmpty
     }
 
     // MARK: - Home

@@ -81,18 +81,13 @@ jobs:
         }
 
         shoot home -debugNoAds YES
-        shoot tunnel-closed -debugNoAds YES -startTunnel hammersborgtunnelen
-        shoot tunnel-open -debugNoAds YES -startTunnel laerdalstunnelen
+        shoot tunnel -debugNoAds YES -startTunnel hammersborgtunnelen
         shoot search -debugNoAds YES -startSearch oslo
         shoot map -debugNoAds YES -startTab 1
         shoot plus -debugNoAds YES -startTab 2
         shoot home-with-plus -debugPlus YES
-        shoot search-with-plus -debugPlus YES -startSearch tunnelen
-        shoot map-with-plus -debugPlus YES -startTab 1
         xcrun simctl ui "$device" appearance dark
         shoot home-dark -debugNoAds YES
-        shoot tunnel-dark -debugNoAds YES -startTunnel bambletunnelen
-        shoot consent -startTunnel laerdalstunnelen
 
     - name: Keep the screenshots
       if: always()
