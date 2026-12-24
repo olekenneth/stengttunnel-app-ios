@@ -100,7 +100,11 @@ jobs:
           -skipPackagePluginValidation \
           -derivedDataPath build \
           CODE_SIGNING_ALLOWED=NO \
-          | tail -n 200
+          > release.log 2>&1 || { tail -n 200 release.log; exit 1; }
+        grep -E "warning: |error: " release.log | sort -u || true
+        tail -n 5 release.log
+        grep -q "BUILD SUCCEEDED" release.log
+        test -f "build/Build/Products/Release-iphonesimulator/Stengt tunnel.app/Stengt tunnel"
 
     - name: Keep the screenshots
       if: always()
