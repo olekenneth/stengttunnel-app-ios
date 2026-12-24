@@ -1,42 +1,61 @@
-# Stengt Tunnel
+# Stengt tunnel
 
-## Getting Started
+The iOS app for [stengttunnel.no](https://stengttunnel.no): is the tunnel open or closed right now?
+
+- Status for every road tunnel in Norway, derived from Statens vegvesen's traffic messages.
+- Save your tunnels and see their status at a glance, also in CarPlay.
+- Search by name, road or municipality, sort by distance, or find tunnels on the map.
+- Statens vegvesen's messages and the planned closures for each tunnel.
+- Stengt tunnel+ (a subscription) removes the ads, shows all your saved tunnels at once and lists what is closed now. One saved tunnel is free.
+
+## Getting started
 
 ### Prerequisites
 
-- iOS device running iOS 16.4 or later.
-- Xcode 14.3 or later to build and run the app on a simulator or physical device.
+- Xcode 16 or later.
+- A device or simulator running iOS 17 or later.
 
 ### Installation
-
-- Clone the repository to your local machine.
 
 ```bash
 git clone https://github.com/olekenneth/stengttunnel-app-ios.git
 ```
 
-- Open the project in Xcode.
-- Select your target device or simulator.
-- Build and run the app.
+Open `Stengttunnel.xcodeproj` in Xcode, select a device or simulator, then build and run.
 
+## The code
 
-### Contributing
+| Folder | What it holds |
+| --- | --- |
+| `StengtTunnel/Core` | Models, the status rules, search and the favourites rule. Foundation only. |
+| `StengtTunnel/Data` | The API client, the stores for tunnels and favourites, the location. |
+| `StengtTunnel/UI` | The screens and the components (SwiftUI). |
+| `StengtTunnel/Store` | Stengt tunnel+ (StoreKit 2). |
+| `StengtTunnel/Ads` | AdMob banners and the consent flow. |
+| `StengtTunnel/CarPlay` | The CarPlay list. |
 
-We welcome contributions from the community! If you would like to contribute to the development of Stengt Tunnel, please follow these steps:
+The app reads `https://api.stengttunnel.no`: `/v3/tunnels` (the register), `/v3/now` (what is closed, about to close or reported closed) and `/{slug}/v2` (the message texts).
 
-- Fork the repository.
-- Create a new branch from the main branch.
-- Make your changes and improvements.
-- Test your changes thoroughly.
-- Submit a pull request, explaining the changes you've made and why they should be included.
-- Reporting Issues
+### Tests
 
-If you encounter any bugs, have feature requests, or want to give feedback, please open an issue on this repository. We appreciate your input!
+The logic in `StengtTunnel/Core` has unit tests that run without Xcode, also on Linux:
 
-### License
+```bash
+swift test
+```
+
+`Package.swift` exists only for these tests. The app itself is built from the Xcode project.
+
+## Contributing
+
+Contributions are welcome:
+
+- Fork the repository and create a branch from `main`.
+- Make your changes and test them.
+- Open a pull request that explains what you changed and why.
+
+Found a bug, or have an idea? Please open an issue.
+
+## License
 
 This project is licensed under the GPLv3 License.
-
-### Contact
-
-If you have any questions or need support, you can reach out to us at @olekenneth on Twitter
