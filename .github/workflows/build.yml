@@ -71,20 +71,26 @@ jobs:
         mkdir -p screenshots
 
         # Launches with the given arguments, waits, takes a screenshot and checks that the app still runs.
+        # A sample of what the app is doing is kept with the screenshot, for when a screen comes out blank.
         shoot() {
           name=$1; shift
           xcrun simctl terminate "$device" "$bundle" 2>/dev/null || true
+          sleep 2
           xcrun simctl launch "$device" "$bundle" -AppleLanguages "(nb)" -AppleLocale nb_NO "$@"
           sleep 25
           xcrun simctl io "$device" screenshot "screenshots/$name.png"
           pid=$(pgrep -f "Stengt tunnel.app/Stengt tunnel" | head -1)
-          sample "$pid" 2 -file "screenshots/$name.sample.txt" > /dev/null 2>&1 || true
+          sample "$pid" 1 -file "screenshots/$name.sample.txt" > /dev/null 2>&1 || true
         }
 
         shoot home -debugNoAds YES
         shoot tunnel -debugNoAds YES -startTunnel hammersborgtunnelen
-        for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16; do shoot search$i -debugNoAds YES -startSearch oslo; done
-        xcrun simctl spawn "$device" log show --last 12m --style compact --predicate 'process == "Stengt tunnel"' > screenshots/app.log 2>&1 || true
+        shoot search -debugNoAds YES -startSearch oslo
+        shoot map -debugNoAds YES -startTab 1
+        shoot plus -debugNoAds YES -startTab 2
+        shoot home-with-plus -debugPlus YES
+        xcrun simctl ui "$device" appearance dark
+        shoot home-dark -debugNoAds YES
 
     - name: Build as for release
       run: |
