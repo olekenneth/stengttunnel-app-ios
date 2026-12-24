@@ -9,6 +9,7 @@ import SwiftUI
 
 struct SubscriptionView: View {
     @ObservedObject var storeManager = StoreManager.shared
+    @ObservedObject private var consent = ConsentManager.shared
         
     var body: some View {
         VStack {
@@ -39,7 +40,14 @@ struct SubscriptionView: View {
             }
             .padding(.top, 20)
             
-            Text("By using this app, you agree to the [Apple Standard End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) and Stengt tunnels [privacy policy](https://stengttunnel.no/privacy-policy).")
+            if consent.privacyOptionsRequired {
+                Button("Ad privacy choices") {
+                    consent.presentPrivacyOptions()
+                }
+                .padding(.top, 20)
+            }
+            
+            Text("By using this app, you agree to the [Apple Standard End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) and Stengt tunnels [privacy policy](https://stengttunnel.no/personvern).")
                 .multilineTextAlignment(.center)
                 .padding(.top, 20)
         }
