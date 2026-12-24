@@ -20,7 +20,7 @@ struct HomeView: View {
     @State private var path: [String] = DebugLaunch.tunnel.map { [$0] } ?? []
     @State private var searchText = DebugLaunch.search ?? ""
     @State private var isSearching = false
-    @State private var sort = SortOption.name
+    @State private var sort: SortOption = DebugLaunch.sortByDistance ? .distance : .name
     @State private var showPlus = false
     @State private var showLong = false
 
@@ -65,6 +65,11 @@ struct HomeView: View {
             }
         }
         .tint(Theme.onSky)
+        .onAppear {
+            if sort == .distance {
+                location.updateLocation()
+            }
+        }
     }
 
     private var showsSearch: Bool {

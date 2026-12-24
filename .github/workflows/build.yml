@@ -57,11 +57,15 @@ jobs:
         xcrun simctl bootstatus "$device"
         xcrun simctl install "$device" "build/Build/Products/Debug-iphonesimulator/Stengt tunnel.app"
 
-        # Three saved tunnels, as from an earlier version: without Stengt tunnel+ only the first shows its status.
+        # Saved tunnels, as from an earlier version: without Stengt tunnel+ only the first shows its status.
+        # The second has a new address in the register and is to follow there; the third is not in the
+        # register and keeps its status from the old API.
         data=$(xcrun simctl get_app_container "$device" "$bundle" data)
         mkdir -p "$data/Documents"
         cat > "$data/Documents/favorites.data" <<'JSON'
         [{"id":"6F1B2C5E-93B6-4C3B-8F6B-3B0B6D0E2A11","roadName":"Oslofjordtunnelen","urlFriendly":"oslofjordtunnelen"},
+         {"id":"6F1B2C5E-93B6-4C3B-8F6B-3B0B6D0E2A14","roadName":"Sorgendaltunnelen","urlFriendly":"sorgendaltunnelen"},
+         {"id":"6F1B2C5E-93B6-4C3B-8F6B-3B0B6D0E2A15","roadName":"Almenningen tunnel","urlFriendly":"almenningen-tunnel"},
          {"id":"6F1B2C5E-93B6-4C3B-8F6B-3B0B6D0E2A12","roadName":"Hammersborgtunnelen","urlFriendly":"hammersborgtunnelen"},
          {"id":"6F1B2C5E-93B6-4C3B-8F6B-3B0B6D0E2A13","roadName":"Lærdalstunnelen","urlFriendly":"laerdalstunnelen"}]
         JSON
@@ -88,7 +92,11 @@ jobs:
         shoot search -debugNoAds YES -startSearch oslo
         shoot map -debugNoAds YES -startTab 1
         shoot plus -debugNoAds YES -startTab 2
+        shoot search-distance -debugNoAds YES -startSearch tunnel -startSort distance
         shoot home-with-plus -debugPlus YES
+        cp "$data/Documents/favorites.data" screenshots/favorites-after.json
+        grep -q '"sorgendalstunnelen"' screenshots/favorites-after.json
+        grep -q '"almenningen-tunnel"' screenshots/favorites-after.json
         xcrun simctl ui "$device" appearance dark
         shoot home-dark -debugNoAds YES
 
