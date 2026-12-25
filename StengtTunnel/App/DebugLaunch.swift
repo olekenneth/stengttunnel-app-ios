@@ -10,6 +10,7 @@
 //      -startSort distance         sort the search by distance
 //      -debugPlus YES              behave as with Stengt tunnel+
 //      -debugNoAds YES             no consent form and no ads
+//      -debugLive YES              made-up reactions on the tunnel screen, and no connection
 //
 
 import Foundation
@@ -22,6 +23,7 @@ enum DebugLaunch {
     static var sortByDistance: Bool { UserDefaults.standard.string(forKey: "startSort") == "distance" }
     static var plus: Bool { UserDefaults.standard.bool(forKey: "debugPlus") }
     static var noAds: Bool { UserDefaults.standard.bool(forKey: "debugNoAds") }
+    static var live: Bool { UserDefaults.standard.bool(forKey: "debugLive") }
 #else
     static let tab = 0
     static let tunnel: String? = nil
@@ -29,5 +31,6 @@ enum DebugLaunch {
     static let sortByDistance = false
     static let plus = false
     static let noAds = false
+    static let live = false
 #endif
 }

@@ -13,8 +13,20 @@ struct TunnelDetailView: View {
 
     @ObservedObject private var store = TunnelStore.shared
     @ObservedObject private var favorites = FavoriteStore.shared
+    @StateObject private var live: LiveConnection
+    @Environment(\.scenePhase) private var scenePhase
 
     @State private var showPlus = false
+
+    init(slug: String) {
+        self.slug = slug
+        _live = StateObject(wrappedValue: LiveConnection(slug: slug))
+    }
+
+    /// Reactions are live only for tunnels in the register, and only while the screen is in front.
+    private var wantsLive: Bool {
+        tunnel != nil && scenePhase == .active
+    }
 
     private var tunnel: Tunnel? { store.tunnel(slug) }
 
@@ -29,6 +41,8 @@ struct TunnelDetailView: View {
                 StatusPanel(status: status, refreshing: store.isRefreshing)
 
                 actions(status)
+
+                LiveCard(live: live)
 
                 if status.degraded, let note = store.sourceNote {
                     Notice(text: note)
@@ -63,6 +77,16 @@ struct TunnelDetailView: View {
         }
         .task(id: slug) {
             await store.loadMessages(for: slug)
+        }
+        .task(id: wantsLive) {
+            if wantsLive {
+                live.start()
+            } else {
+                live.stop()
+            }
+        }
+        .onDisappear {
+            live.stop()
         }
         .sheet(isPresented: $showPlus) {
             PlusSheet()

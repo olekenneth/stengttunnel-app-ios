@@ -97,6 +97,17 @@
         }
       }
     },
+    "%lld watching" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld følger med"
+          }
+        }
+      }
+    },
     "About the tunnel" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -323,6 +334,17 @@
         }
       }
     },
+    "Frustrated" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frustrert"
+          }
+        }
+      }
+    },
     "Get Stengt tunnel+" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -352,6 +374,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lengde"
+          }
+        }
+      }
+    },
+    "Live" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live"
           }
         }
       }
@@ -598,6 +631,17 @@
         }
       }
     },
+    "Open again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpent igjen"
+          }
+        }
+      }
+    },
     "Opened" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -682,6 +726,56 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trolig stengt"
+          }
+        }
+      }
+    },
+    "React: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reager: %@"
+          }
+        }
+      }
+    },
+    "React: %@, %lld in the last 30 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "React: %1$@, %2$lld in the last 30 minutes"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reager: %1$@, %2$lld siste 30 minutter"
+          }
+        }
+      }
+    },
+    "Reactions in the last 30 min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reaksjoner siste 30 min"
+          }
+        }
+      }
+    },
+    "Relieved" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lettet"
           }
         }
       }
@@ -1233,6 +1327,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "til ca. %@"
+          }
+        }
+      }
+    },
+    "Waiting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Venter"
           }
         }
       }

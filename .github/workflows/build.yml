@@ -89,6 +89,7 @@ jobs:
 
         shoot home -debugNoAds YES
         shoot tunnel -debugNoAds YES -startTunnel hammersborgtunnelen
+        shoot tunnel-live -debugNoAds YES -debugLive YES -startTunnel hammersborgtunnelen
         shoot search -debugNoAds YES -startSearch oslo
         shoot map -debugNoAds YES -startTab 1
         shoot plus -debugNoAds YES -startTab 2

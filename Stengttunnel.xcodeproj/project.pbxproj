@@ -17,16 +17,19 @@
 		527DF32CE714599D219BC02D /* CarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AC4C050BA8F02F4ED696B40 /* CarPlaySceneDelegate.swift */; };
 		57539D99ABBF9C453166E156 /* PlusStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B08FCFFBF06CBFA0E0A40E1 /* PlusStore.swift */; };
 		579B2A069C3440BCF944F809 /* BannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38CCDF7E402FCD22DF785ED1 /* BannerView.swift */; };
+		6C90E2B07481F06C1E3D2E03 /* LiveConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AAF65C521D719E2C5185147 /* LiveConnection.swift */; };
 		75051AC8B96A8107AE21EF3A /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F782DE5E668784083C670562 /* Localizable.xcstrings */; };
 		81880DD4D15C81F4509D34C3 /* StatusViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5AF3838863FFAC01B410BDE /* StatusViews.swift */; };
 		82475D42297FF51909FFD6D8 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6D1B8E76EB6429E61C20C81 /* APIClient.swift */; };
 		8808249C6FF7EC9A789C9CF8 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A802CB975391ADFFE5FE779 /* LocationManager.swift */; };
+		8B469BD5FC286E71FA64D4BE /* LiveCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E15CC9576F9FB6B2EB36457 /* LiveCard.swift */; };
 		9210A33D258AAEAEDEA35568 /* TunnelStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C228E7464F9138EAFE17DD2C /* TunnelStore.swift */; };
 		A4D103266D2D86AE2C11A767 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18A9E6580C77C6C5E11A8D8 /* Models.swift */; };
 		A648F6F317C674C771435B88 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9393CFAD01055999AB5D53CD /* InfoPlist.xcstrings */; };
 		AE26B83B49C10CCF8AA0D3FD /* FavoriteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3C0A3E959D53450B6BE37F6 /* FavoriteStore.swift */; };
 		B02C30A22C60DF77001098B7 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = B02C30A12C60DF77001098B7 /* GoogleMobileAds */; };
 		B08428BF2C6103E900EF23ED /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B08428BE2C6103E900EF23ED /* StoreKit.framework */; };
+		B7B1283C670F06ED72BBBC3D /* Live.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CD7765DC4C000023538ADE7 /* Live.swift */; };
 		BCE1C3ABE0162088101A86BE /* StengtTunnelApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39EEEE656627B4B12E0F422A /* StengtTunnelApp.swift */; };
 		C5199024E126DEE32BF0B052 /* ConsentManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1EE90014689015DE32AF81E /* ConsentManager.swift */; };
 		DDEF8F3E10EF90042349CC53 /* Favorites.swift in Sources */ = {isa = PBXBuildFile; fileRef = 601F9616A49573CD7092E188 /* Favorites.swift */; };
@@ -50,11 +53,14 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		1AAF65C521D719E2C5185147 /* LiveConnection.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveConnection.swift; sourceTree = "<group>"; };
 		1AC4C050BA8F02F4ED696B40 /* CarPlaySceneDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CarPlaySceneDelegate.swift; sourceTree = "<group>"; };
+		1CD7765DC4C000023538ADE7 /* Live.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Live.swift; sourceTree = "<group>"; };
 		251A16AB9381FC0EC01E6E02 /* TunnelDetailView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TunnelDetailView.swift; sourceTree = "<group>"; };
 		2A802CB975391ADFFE5FE779 /* LocationManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		38CCDF7E402FCD22DF785ED1 /* BannerView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BannerView.swift; sourceTree = "<group>"; };
 		39EEEE656627B4B12E0F422A /* StengtTunnelApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StengtTunnelApp.swift; sourceTree = "<group>"; };
+		4E15CC9576F9FB6B2EB36457 /* LiveCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveCard.swift; sourceTree = "<group>"; };
 		5C3F7F2928459123D9B92880 /* Search.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Search.swift; sourceTree = "<group>"; };
 		601F9616A49573CD7092E188 /* Favorites.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Favorites.swift; sourceTree = "<group>"; };
 		6B08FCFFBF06CBFA0E0A40E1 /* PlusStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlusStore.swift; sourceTree = "<group>"; };
@@ -156,6 +162,7 @@
 			isa = PBXGroup;
 			children = (
 				7D7EA31BC8FA3E4B8895DBE5 /* HomeView.swift */,
+				4E15CC9576F9FB6B2EB36457 /* LiveCard.swift */,
 				FF1F6324CAF56B77A86AD837 /* MapScreen.swift */,
 				AB925F6C38F735DC25662564 /* PlusView.swift */,
 				C5AF3838863FFAC01B410BDE /* StatusViews.swift */,
@@ -172,6 +179,7 @@
 			children = (
 				D6D1B8E76EB6429E61C20C81 /* APIClient.swift */,
 				D3C0A3E959D53450B6BE37F6 /* FavoriteStore.swift */,
+				1AAF65C521D719E2C5185147 /* LiveConnection.swift */,
 				2A802CB975391ADFFE5FE779 /* LocationManager.swift */,
 				C228E7464F9138EAFE17DD2C /* TunnelStore.swift */,
 			);
@@ -221,6 +229,7 @@
 			isa = PBXGroup;
 			children = (
 				601F9616A49573CD7092E188 /* Favorites.swift */,
+				1CD7765DC4C000023538ADE7 /* Live.swift */,
 				A18A9E6580C77C6C5E11A8D8 /* Models.swift */,
 				5C3F7F2928459123D9B92880 /* Search.swift */,
 				CEB2279D5943CD7296C223D7 /* Status.swift */,
@@ -331,6 +340,9 @@
 				DFF485FB36C3096C97E34DCF /* TrafficLight.swift in Sources */,
 				F690A3FA87B4D5A7E24CA4D1 /* TunnelDetailView.swift in Sources */,
 				3939408ED078760931B82686 /* DebugLaunch.swift in Sources */,
+				B7B1283C670F06ED72BBBC3D /* Live.swift in Sources */,
+				6C90E2B07481F06C1E3D2E03 /* LiveConnection.swift in Sources */,
+				8B469BD5FC286E71FA64D4BE /* LiveCard.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
