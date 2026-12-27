@@ -72,11 +72,13 @@ struct TunnelDetailView: View {
         .toolbarBackground(Theme.skyTop, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .refreshable {
-            await store.refresh()
-            await store.loadMessages(for: slug)
+            await store.refreshNow(messagesFor: slug)
         }
         .task(id: slug) {
             await store.loadMessages(for: slug)
+        }
+        .onAppear {
+            store.watchMessages(slug)
         }
         .task(id: wantsLive) {
             if wantsLive {
@@ -86,6 +88,7 @@ struct TunnelDetailView: View {
             }
         }
         .onDisappear {
+            store.unwatchMessages(slug)
             live.stop()
         }
         .sheet(isPresented: $showPlus) {

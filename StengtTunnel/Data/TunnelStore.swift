@@ -42,6 +42,8 @@ final class TunnelStore: ObservableObject {
     private var resolving = Set<String>()
     /// Favourites that the register does not have; their status comes from the old API.
     private var orphans = Set<String>()
+    /// Tunnels whose screen is open, and how many screens: their messages follow every refresh.
+    private var watched: [String: Int] = [:]
 
     private init() {
         if let cached = Self.readCache() {
@@ -89,6 +91,11 @@ final class TunnelStore: ObservableObject {
         }
         await register
         clock = Date()
+        // The messages come from another route than the status; without this they stay as they were when
+        // the screen was opened, also after the closure is over.
+        for slug in watched.keys where !orphans.contains(slug) {
+            await loadMessages(for: slug)
+        }
         await reconcileFavorites()
     }
 
@@ -189,6 +196,29 @@ final class TunnelStore: ObservableObject {
     }
 
     // MARK: - Messages and tunnels from the old API
+
+    /// Keeps the messages of `slug` fresh for as long as its screen is open.
+    func watchMessages(_ slug: String) {
+        watched[slug, default: 0] += 1
+    }
+
+    func unwatchMessages(_ slug: String) {
+        guard let count = watched[slug] else { return }
+        watched[slug] = count > 1 ? count - 1 : nil
+    }
+
+    /// A refresh the user asked for: the status and the messages of `slug`. Runs in a task of its own, since
+    /// SwiftUI cancels the task of `.refreshable` when the view is drawn again, and the status arriving does that.
+    func refreshNow(messagesFor slug: String) async {
+        await Task { @MainActor in
+            let alreadyRunning = isRefreshing
+            await refresh()
+            // `refresh` loads the messages of the open screens itself, unless one was already running.
+            if alreadyRunning || watched[slug] == nil || orphans.contains(slug) {
+                await loadMessages(for: slug)
+            }
+        }.value
+    }
 
     /// Statens vegvesen's messages for one tunnel.
     func loadMessages(for slug: String) async {
