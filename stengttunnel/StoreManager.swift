@@ -41,6 +41,8 @@ class StoreManager: NSObject, ObservableObject, SKProductsRequestDelegate, SKPay
     
     @Published var purchase: InAppPurchase? = nil
     @Published var products: [SKProduct] = []
+    /// True once the receipt has been checked in this session.
+    @Published var hasValidated: Bool = false
     @Published var subscriptionActive: Bool = false {
         didSet {
             UserDefaults.standard.set(subscriptionActive, forKey: "subscriptionActive")
@@ -80,6 +82,7 @@ class StoreManager: NSObject, ObservableObject, SKProductsRequestDelegate, SKPay
                 DispatchQueue.main.async {
                     self.purchase = purchase
                     self.subscriptionActive = purchase != nil
+                    self.hasValidated = true
                     print("Receipt validation successfull: ", purchase != nil, purchase ?? "")
                 }
             } catch {
@@ -93,6 +96,7 @@ class StoreManager: NSObject, ObservableObject, SKProductsRequestDelegate, SKPay
 
                 DispatchQueue.main.async {
                     self.subscriptionActive = false
+                    self.hasValidated = true
                     print("Receipt validation failed: ", error)
                 }
             }

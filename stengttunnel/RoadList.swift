@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import AppTrackingTransparency
 import GoogleMobileAds
 
 
@@ -40,6 +39,7 @@ struct RoadList: View {
     @State private var showSettings = false
     @State private var sorted: SortOptions = .name
     @StateObject var locationManager = LocationManager.shared
+    @ObservedObject private var consent = ConsentManager.shared
     
     
     var favorites: [Road] {
@@ -82,6 +82,8 @@ struct RoadList: View {
                                 }
                                 if !storeManager.subscriptionActive {
                                     PlusTeaser(showSettings: $showSettings)
+                                }
+                                if !storeManager.subscriptionActive && consent.canShowAds {
                                     BannerView(adSize: adSize).frame(width: adSize.size.width, height: adSize.size.height)
                                 }
                             }
@@ -188,12 +190,15 @@ struct RoadList: View {
                 if phase == .inactive {
                     saveStore(store: store)
                 }
+                if phase == .active {
+                    consent.gatherIfNeeded()
+                }
                 if oldPhase == .inactive && phase == .active {
-                    ATTrackingManager.requestTrackingAuthorization(completionHandler: { status in })
                     runSearch()
                 }
             }
             .onAppear() {
+                consent.gatherIfNeeded()
                 runSearch()
                 Task {
                     do {
