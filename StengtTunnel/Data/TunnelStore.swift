@@ -84,6 +84,11 @@ final class TunnelStore: ObservableObject {
         async let register: Void = refreshRegisterIfNeeded()
         do {
             snapshot = try await api.now()
+#if DEBUG
+            if let slug = DebugLaunch.reminder {
+                snapshot?.response.tunnels[slug, default: TunnelNow()].planned = DebugLaunch.madeUpClosures()
+            }
+#endif
             failed = false
         } catch {
             failed = true
@@ -91,6 +96,9 @@ final class TunnelStore: ObservableObject {
         }
         await register
         clock = Date()
+        if !failed, let snapshot {
+            await ReminderStore.shared.reconcile(with: snapshot)
+        }
         // The messages come from another route than the status; without this they stay as they were when
         // the screen was opened, also after the closure is over.
         for slug in watched.keys where !orphans.contains(slug) {

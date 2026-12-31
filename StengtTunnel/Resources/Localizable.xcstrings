@@ -18,6 +18,23 @@
         }
       }
     },
+    "%@ closes %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ closes %2$@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ stenger %2$@"
+          }
+        }
+      }
+    },
     "%@ is closed (%@)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -69,6 +86,23 @@
         }
       }
     },
+    "%@: one tube closes %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: one tube closes %2$@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: ett løp stenger %2$@"
+          }
+        }
+      }
+    },
     "%lld road users report that the tunnel is closed (last at %@). Not confirmed by Statens vegvesen." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -104,6 +138,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld følger med"
+          }
+        }
+      }
+    },
+    "1 day before" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 dag før"
+          }
+        }
+      }
+    },
+    "1 hour before" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 time før"
+          }
+        }
+      }
+    },
+    "3 hours before" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 timer før"
           }
         }
       }
@@ -152,6 +219,17 @@
         }
       }
     },
+    "Allow notifications for Stengt tunnel in Settings to be reminded before a closure." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tillat varsler for Stengt tunnel i Innstillinger for å få en påminnelse før en stenging."
+          }
+        }
+      }
+    },
     "Buy Stengt tunnel+" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -170,6 +248,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ved å bruke denne appen godtar du [Apples standard sluttbrukeravtale (EULA)](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) og Stengt tunnels [personvernerklæring](https://stengttunnel.no/personvern)."
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avbryt"
           }
         }
       }
@@ -286,6 +375,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kunne ikke hente tunnelene. Dra ned for å prøve igjen."
+          }
+        }
+      }
+    },
+    "Could not set the reminder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunne ikke lagre påminnelsen"
           }
         }
       }
@@ -565,6 +665,17 @@
         }
       }
     },
+    "Notifications are off" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varsler er slått av"
+          }
+        }
+      }
+    },
     "OK" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -642,6 +753,17 @@
         }
       }
     },
+    "Open Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne Innstillinger"
+          }
+        }
+      }
+    },
     "Opened" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -693,6 +815,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sted"
+          }
+        }
+      }
+    },
+    "Planned closure until %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planlagt stenging til %@."
+          }
+        }
+      }
+    },
+    "Planned closure, end time not given." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planlagt stenging, sluttid ikke oppgitt."
           }
         }
       }
@@ -780,6 +924,28 @@
         }
       }
     },
+    "Remind me" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varsle meg"
+          }
+        }
+      }
+    },
+    "Reminder %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Påminnelse %@"
+          }
+        }
+      }
+    },
     "Remove from your tunnels" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -787,6 +953,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fjern fra tunnelene dine"
+          }
+        }
+      }
+    },
+    "Remove reminder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fjern påminnelsen"
           }
         }
       }
@@ -1129,6 +1306,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listen over stengte tunneler, status i søket og på kartet."
+          }
+        }
+      }
+    },
+    "The plan can change. Check the status before you drive." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planen kan endre seg. Sjekk statusen før du kjører."
           }
         }
       }

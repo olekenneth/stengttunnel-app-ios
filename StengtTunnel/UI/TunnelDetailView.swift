@@ -17,6 +17,9 @@ struct TunnelDetailView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var showPlus = false
+    @State private var reminderDenied = false
+    @State private var reminderFailed = false
+    @Environment(\.openURL) private var openURL
 
     init(slug: String) {
         self.slug = slug
@@ -66,6 +69,7 @@ struct TunnelDetailView: View {
             }
             .padding(16)
         }
+        .defaultScrollAnchor(DebugLaunch.reminder == nil ? nil : .bottom)
         .background(Theme.background)
         .navigationTitle(Text(verbatim: name))
         .navigationBarTitleDisplayMode(.inline)
@@ -93,6 +97,19 @@ struct TunnelDetailView: View {
         }
         .sheet(isPresented: $showPlus) {
             PlusSheet()
+        }
+        .alert("Notifications are off", isPresented: $reminderDenied) {
+            Button("Open Settings") {
+                if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+                    openURL(url)
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Allow notifications for Stengt tunnel in Settings to be reminded before a closure.")
+        }
+        .alert("Could not set the reminder", isPresented: $reminderFailed) {
+            Button("OK", role: .cancel) {}
         }
     }
 
@@ -257,6 +274,13 @@ struct TunnelDetailView: View {
                                 .foregroundStyle(Theme.muted)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
+                        ReminderButton(slug: slug, name: name, window: window, now: store.clock) { problem in
+                            switch problem {
+                            case .denied: reminderDenied = true
+                            case .failed: reminderFailed = true
+                            }
+                        }
+                        .padding(.top, 6)
                     }
                 }
             }
