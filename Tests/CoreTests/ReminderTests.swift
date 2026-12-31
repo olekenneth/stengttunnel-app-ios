@@ -43,7 +43,7 @@ final class ReminderTests: XCTestCase {
         XCTAssertEqual(hour.fireDate, date("2026-12-21T21:00:00+01:00"))
         XCTAssertEqual(hour.title(now: hour.fireDate, text: text), "Oslofjordtunnelen closes tonight at 22:00")
         XCTAssertEqual(hour.body(now: hour.fireDate, text: text),
-                       "Planned closure until tomorrow at 05:30. The plan can change. Check the status before you drive.")
+                       "Planned closure until overnight at 05:30. The plan can change. Check the status before you drive.")
 
         let day = reminder(nextWeek, lead: .day)
         XCTAssertEqual(day.title(now: day.fireDate, text: text), "Oslofjordtunnelen closes tomorrow at 22:00")
