@@ -10,6 +10,7 @@
 //      -startSort distance         sort the search by distance
 //      -startRoute <from>/<to>     a route, where each end is name,latitude,longitude, or only "here" for the start
 //      -startPlaceSearch <text>    open the search for a destination (with -startTab 3)
+//      -debugClosed <slug>         a made-up accident has closed this tunnel
 //      -debugPlus YES              behave as with Stengt tunnel+
 //      -debugNoAds YES             no consent form and no ads
 //      -debugLive YES              made-up reactions on the tunnel screen, and no connection
@@ -33,6 +34,7 @@ enum DebugLaunch {
         guard ends.count == 2, let destination = ends[1] else { return nil }
         return (ends[0], destination)
     }
+    static var closed: String? { UserDefaults.standard.string(forKey: "debugClosed") }
     static var plus: Bool { UserDefaults.standard.bool(forKey: "debugPlus") }
     static var noAds: Bool { UserDefaults.standard.bool(forKey: "debugNoAds") }
     static var live: Bool { UserDefaults.standard.bool(forKey: "debugLive") }
@@ -43,6 +45,7 @@ enum DebugLaunch {
     static let sortByDistance = false
     static let placeSearch: String? = nil
     static let route: (start: Place?, destination: Place)? = nil
+    static let closed: String? = nil
     static let plus = false
     static let noAds = false
     static let live = false
