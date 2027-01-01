@@ -93,7 +93,7 @@ jobs:
         shoot search -debugNoAds YES -startSearch oslo
         shoot map -debugNoAds YES -startTab 1
         shoot route-here -debugNoAds YES -startTab 3 -startRoute "here/Drammen,59.7439,10.2045"
-        shoot route-plus -debugPlus YES -startTab 3 -startRoute "Larvik,59.0530,10.0352/Kristiansand,58.1467,7.9956"
+        shoot route-plus -debugPlus YES -startTab 3 -startRoute "Trondheim,63.4305,10.3951/Stjørdal,63.4690,10.9180"
         shoot route-search -debugNoAds YES -startTab 3 -startPlaceSearch "Lillehammer"
         shoot plus -debugNoAds YES -startTab 2
         shoot search-distance -debugNoAds YES -startSearch tunnel -startSort distance
