@@ -29,7 +29,7 @@ jobs:
   build:
     # Intel for now: the arm64 runners had no capacity. Switch back to macos-latest later.
     runs-on: macos-15-intel
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
     - name: Checkout code
@@ -92,6 +92,9 @@ jobs:
         shoot tunnel-live -debugNoAds YES -debugLive YES -startTunnel hammersborgtunnelen
         shoot search -debugNoAds YES -startSearch oslo
         shoot map -debugNoAds YES -startTab 1
+        shoot route-here -debugNoAds YES -startTab 3 -startRoute "here/Drammen,59.7439,10.2045"
+        shoot route-plus -debugPlus YES -startTab 3 -startRoute "Oslo,59.9139,10.7522/Bergen,60.3913,5.3221"
+        shoot route-search -debugNoAds YES -startTab 3 -startPlaceSearch "Lillehammer"
         shoot plus -debugNoAds YES -startTab 2
         shoot search-distance -debugNoAds YES -startSearch tunnel -startSort distance
         shoot home-with-plus -debugPlus YES
@@ -99,6 +102,7 @@ jobs:
         grep -q '"sorgendalstunnelen"' screenshots/favorites-after.json
         grep -q '"almenningen-tunnel"' screenshots/favorites-after.json
         xcrun simctl ui "$device" appearance dark
+        shoot route-dark -debugPlus YES -startTab 3 -startRoute "Bergen,60.3913,5.3221/Stavanger,58.9700,5.7331"
         shoot home-dark -debugNoAds YES
 
     - name: Build as for release

@@ -152,6 +152,17 @@
         }
       }
     },
+    "Allow access to your location in Settings, or choose where you start." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gi tilgang til posisjonen din i Innstillinger, eller velg hvor du starter."
+          }
+        }
+      }
+    },
     "Buy Stengt tunnel+" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -174,6 +185,17 @@
         }
       }
     },
+    "Cancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avbryt"
+          }
+        }
+      }
+    },
     "checking …" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -181,6 +203,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "sjekker …"
+          }
+        }
+      }
+    },
+    "Choose where you are going, and see the tunnels on the way." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velg hvor du skal, og se tunnelene på veien."
           }
         }
       }
@@ -257,6 +290,17 @@
         }
       }
     },
+    "closed or partly closed: %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "stengt eller delvis stengt: %lld"
+          }
+        }
+      }
+    },
     "Closes %@ (planned)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -279,6 +323,28 @@
         }
       }
     },
+    "Could not calculate the route. Pull down to try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunne ikke beregne ruten. Dra ned for å prøve igjen."
+          }
+        }
+      }
+    },
+    "Could not find the place" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fant ikke stedet"
+          }
+        }
+      }
+    },
     "Could not load the tunnels. Pull down to try again." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -286,6 +352,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kunne ikke hente tunnelene. Dra ned for å prøve igjen."
+          }
+        }
+      }
+    },
+    "Could not search for places. Check the connection and try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunne ikke søke etter steder. Sjekk nettet og prøv igjen."
           }
         }
       }
@@ -330,6 +407,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "sluttid ikke oppgitt"
+          }
+        }
+      }
+    },
+    "Found no road between these places." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fant ingen vei mellom disse stedene."
+          }
+        }
+      }
+    },
+    "From" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fra"
           }
         }
       }
@@ -451,6 +550,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "måned"
+          }
+        }
+      }
+    },
+    "My position" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Min posisjon"
           }
         }
       }
@@ -697,6 +807,17 @@
         }
       }
     },
+    "Place or address" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sted eller adresse"
+          }
+        }
+      }
+    },
     "Planned closures" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -831,6 +952,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vei"
+          }
+        }
+      }
+    },
+    "Route" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rute"
+          }
+        }
+      }
+    },
+    "Routes and places come from Apple Maps, which is sent where you start and where you are going. Stengt tunnel does not receive it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruter og steder kommer fra Apple Kart, som får vite hvor du starter og hvor du skal. Stengt tunnel får det ikke."
           }
         }
       }
@@ -1111,6 +1254,28 @@
         }
       }
     },
+    "Swap from and to" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bytt fra og til"
+          }
+        }
+      }
+    },
+    "Tap a tunnel to see its status. See all of them at once with **Stengt tunnel+**" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trykk på en tunnel for å se statusen. Se alle på én gang med **Stengt tunnel+**"
+          }
+        }
+      }
+    },
     "Thank you for subscribing to Stengt tunnel+" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1118,6 +1283,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Takk for at du abonnerer på Stengt tunnel+"
+          }
+        }
+      }
+    },
+    "The app only has your approximate position, so the first part of the route may be wrong." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appen har bare den omtrentlige posisjonen din, så starten av ruten kan være feil."
+          }
+        }
+      }
+    },
+    "The list may be incomplete, and Apple Maps may already avoid closed roads. Follow the signs and signals on the road." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listen kan mangle tunneler, og Apple Kart kan allerede ha lagt ruten utenom stengte veier. Følg skilt og signaler på veien."
           }
         }
       }
@@ -1210,6 +1397,17 @@
         }
       }
     },
+    "To" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Til"
+          }
+        }
+      }
+    },
     "today at %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1239,6 +1437,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "i kveld kl. %@"
+          }
+        }
+      }
+    },
+    "Too many routes in a short time. Wait a minute, then pull down to try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For mange ruter på kort tid. Vent et minutt, og dra ned for å prøve igjen."
           }
         }
       }
@@ -1309,6 +1518,28 @@
         }
       }
     },
+    "Tunnels along the route" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunneler langs ruten"
+          }
+        }
+      }
+    },
+    "Tunnels: %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunneler: %lld"
+          }
+        }
+      }
+    },
     "Unknown status" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1353,6 +1584,17 @@
         }
       }
     },
+    "We found no tunnels along the route." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vi fant ingen tunneler langs ruten."
+          }
+        }
+      }
+    },
     "week" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1360,6 +1602,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "uke"
+          }
+        }
+      }
+    },
+    "Where are you going?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvor skal du?"
           }
         }
       }
