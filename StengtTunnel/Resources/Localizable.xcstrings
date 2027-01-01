@@ -521,6 +521,17 @@
         }
       }
     },
+    "Look out for" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vær obs på"
+          }
+        }
+      }
+    },
     "Map" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -803,17 +814,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sted"
-          }
-        }
-      }
-    },
-    "Place or address" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sted eller adresse"
           }
         }
       }
@@ -1613,6 +1613,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hvor skal du?"
+          }
+        }
+      }
+    },
+    "Where do you start?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvor starter du?"
           }
         }
       }

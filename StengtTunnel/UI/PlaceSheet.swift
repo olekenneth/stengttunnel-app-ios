@@ -10,6 +10,8 @@ import SwiftUI
 
 struct PlaceSheet: View {
     var title: LocalizedStringKey
+    /// In the search field, which hides the title.
+    var prompt: LocalizedStringKey
     /// The start can be the user's own position.
     var allowsPosition: Bool
     /// Nil is the user's own position.
@@ -81,7 +83,7 @@ struct PlaceSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $text, isPresented: $isSearching,
                         placement: .navigationBarDrawer(displayMode: .always),
-                        prompt: Text("Place or address"))
+                        prompt: Text(prompt))
             .autocorrectionDisabled()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

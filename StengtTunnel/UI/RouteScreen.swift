@@ -74,9 +74,9 @@ struct RouteScreen: View {
             .sheet(item: $editing) { end in
                 switch end {
                 case .start:
-                    PlaceSheet(title: "From", allowsPosition: true) { planner.start = $0 }
+                    PlaceSheet(title: "From", prompt: "Where do you start?", allowsPosition: true) { planner.start = $0 }
                 case .destination:
-                    PlaceSheet(title: "To", allowsPosition: false) { planner.destination = $0 }
+                    PlaceSheet(title: "To", prompt: "Where are you going?", allowsPosition: false) { planner.destination = $0 }
                 }
             }
             .sheet(isPresented: $showPlus) {
@@ -199,12 +199,26 @@ struct RouteScreen: View {
     private func result(_ route: PlannedRoute) -> some View {
         Section {
             RouteMap(route: route)
-                .frame(height: 210)
+                .frame(height: 160)
                 .clipShape(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
                 .plainRow()
-            ForEach(planner.routes) { option in
-                routeRow(option, isSelected: option.id == route.id)
-                    .plainRow()
+            VStack(alignment: .leading, spacing: 12) {
+                ForEach(planner.routes) { option in
+                    routeRow(option, isSelected: option.id == route.id)
+                }
+            }
+            .card()
+            .plainRow()
+        }
+
+        let warnings = noted(route)
+        if !warnings.isEmpty {
+            Section {
+                ForEach(warnings) { item in
+                    tunnelRow(item)
+                }
+            } header: {
+                SectionTitle("Look out for")
             }
         }
 
@@ -218,11 +232,7 @@ struct RouteScreen: View {
                 .plainRow()
             }
             ForEach(route.tunnels) { item in
-                let status = plus.isActive ? store.status(for: item.tunnel.slug) : nil
-                NavigationLink(value: item.tunnel.slug) {
-                    TunnelRow(tunnel: item.tunnel, status: status, detail: status.flatMap(detail), distance: item.along)
-                }
-                .listRowBackground(Theme.surface)
+                tunnelRow(item)
             }
             Text("The list may be incomplete, and Apple Maps may already avoid closed roads. Follow the signs and signals on the road.")
                 .font(.footnote)
@@ -230,6 +240,23 @@ struct RouteScreen: View {
                 .plainRow()
         } header: {
             SectionTitle("Tunnels along the route")
+        }
+    }
+
+    private func tunnelRow(_ item: RouteTunnel) -> some View {
+        let status = plus.isActive ? store.status(for: item.tunnel.slug) : nil
+        return NavigationLink(value: item.tunnel.slug) {
+            TunnelRow(tunnel: item.tunnel, status: status, detail: status.flatMap(detail), distance: item.along)
+        }
+        .listRowBackground(Theme.surface)
+    }
+
+    /// With Stengt tunnel+: the tunnels where something is going on, which are easy to miss in a long list.
+    private func noted(_ route: PlannedRoute) -> [RouteTunnel] {
+        guard plus.isActive else { return [] }
+        return route.tunnels.filter { item in
+            let status = store.status(for: item.tunnel.slug)
+            return status.kind != .unknown && status.kind != .loading && detail(status) != nil
         }
     }
 
@@ -248,16 +275,16 @@ struct RouteScreen: View {
             Button {
                 planner.selected = route.id
             } label: {
-                routeCard(route, isSelected: isSelected)
+                routeLabel(route, isSelected: isSelected)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.borderless)
             .accessibilityAddTraits(isSelected ? .isSelected : [])
         } else {
-            routeCard(route, isSelected: nil)
+            routeLabel(route, isSelected: nil)
         }
     }
 
-    private func routeCard(_ route: PlannedRoute, isSelected: Bool?) -> some View {
+    private func routeLabel(_ route: PlannedRoute, isSelected: Bool?) -> some View {
         let time = Duration.seconds(route.travelTime).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
         var facts = [String(format: NSLocalizedString("Tunnels: %lld", comment: "How many tunnels a route has"), route.tunnels.count)]
         if plus.isActive {
@@ -284,7 +311,8 @@ struct RouteScreen: View {
             .multilineTextAlignment(.leading)
             Spacer(minLength: 0)
         }
-        .card()
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
 }
