@@ -92,6 +92,7 @@ jobs:
         shoot tunnel-live -debugNoAds YES -debugLive YES -startTunnel hammersborgtunnelen
         shoot search -debugNoAds YES -startSearch oslo
         shoot map -debugNoAds YES -startTab 1
+        shoot map-zoomed-out -debugNoAds YES -startTab 1 -startMapSpan 12
         shoot route-here -debugNoAds YES -startTab 3 -startRoute "here/Drammen,59.7439,10.2045"
         shoot route-plus -debugPlus YES -debugClosed helltunnelen -startTab 3 -startRoute "Trondheim,63.4305,10.3951/Stjørdal,63.4690,10.9180"
         shoot route-search -debugNoAds YES -startTab 3 -startPlaceSearch "Lillehammer"
