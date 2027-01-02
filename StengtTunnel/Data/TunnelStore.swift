@@ -157,6 +157,12 @@ final class TunnelStore: ObservableObject {
     }
 
     func status(for slug: String) -> TunnelStatus {
+#if DEBUG
+        if slug == DebugLaunch.closed {
+            let accident = OpenEvent(kind: "unplanned", scope: "whole", causeLabel: "Ulykke", start: clock.addingTimeInterval(-1800))
+            return StatusRules.derive(TunnelNow(open: [accident]), asOf: clock, now: clock)
+        }
+#endif
         // A favourite from the old API that the register does not have.
         if bySlug[slug] == nil, !tunnels.isEmpty, snapshot?.response.tunnels[slug] == nil {
             if let old = legacy[slug] {

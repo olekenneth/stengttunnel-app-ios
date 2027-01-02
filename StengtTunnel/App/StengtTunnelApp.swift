@@ -45,6 +45,10 @@ struct RootView: View {
                 .tabItem { Label("Map", systemImage: "map") }
                 .tag(1)
 
+            RouteScreen()
+                .tabItem { Label("Route", systemImage: "arrow.triangle.turn.up.right.diamond") }
+                .tag(3)
+
             PlusTab()
                 .tabItem { Label("Stengt tunnel+", systemImage: "plus.circle") }
                 .tag(2)

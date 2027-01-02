@@ -13,6 +13,11 @@
 		30CC235C8F2CA36507F54BC3 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7EA31BC8FA3E4B8895DBE5 /* HomeView.swift */; };
 		3939408ED078760931B82686 /* DebugLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97329D8B0B7532A31FF0990B /* DebugLaunch.swift */; };
 		3A50C68123F05DC657DE6FDA /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1148132EFB0BDBEE505E8B /* Theme.swift */; };
+		7C2E4B1A60D84F39B2000009 /* PlaceSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2E4B1A60D84F39B200000A /* PlaceSheet.swift */; };
+		7C2E4B1A60D84F39B2000007 /* RouteScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2E4B1A60D84F39B2000008 /* RouteScreen.swift */; };
+		7C2E4B1A60D84F39B2000005 /* PlaceSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2E4B1A60D84F39B2000006 /* PlaceSearch.swift */; };
+		7C2E4B1A60D84F39B2000003 /* RoutePlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2E4B1A60D84F39B2000004 /* RoutePlanner.swift */; };
+		7C2E4B1A60D84F39B2000001 /* RouteMatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2E4B1A60D84F39B2000002 /* RouteMatch.swift */; };
 		4F0141F38F3A7279713E1E83 /* PlusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB925F6C38F735DC25662564 /* PlusView.swift */; };
 		527DF32CE714599D219BC02D /* CarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AC4C050BA8F02F4ED696B40 /* CarPlaySceneDelegate.swift */; };
 		57539D99ABBF9C453166E156 /* PlusStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B08FCFFBF06CBFA0E0A40E1 /* PlusStore.swift */; };
@@ -76,6 +81,11 @@
 		AB925F6C38F735DC25662564 /* PlusView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlusView.swift; sourceTree = "<group>"; };
 		B0091CF42C49B1B100AAB060 /* swift-package-manager-google-mobile-ads */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = "swift-package-manager-google-mobile-ads"; path = "/Users/olekenneth/Library/Developer/Xcode/DerivedData/Stengt_Tunnel-duwtnpagzamklmfczdefsimwbqpq/SourcePackages/checkouts/swift-package-manager-google-mobile-ads"; sourceTree = "<absolute>"; };
 		B010DE032C486893000736B3 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		7C2E4B1A60D84F39B200000A /* PlaceSheet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlaceSheet.swift; sourceTree = "<group>"; };
+		7C2E4B1A60D84F39B2000008 /* RouteScreen.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RouteScreen.swift; sourceTree = "<group>"; };
+		7C2E4B1A60D84F39B2000006 /* PlaceSearch.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlaceSearch.swift; sourceTree = "<group>"; };
+		7C2E4B1A60D84F39B2000004 /* RoutePlanner.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RoutePlanner.swift; sourceTree = "<group>"; };
+		7C2E4B1A60D84F39B2000002 /* RouteMatch.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RouteMatch.swift; sourceTree = "<group>"; };
 		B010DE1E2C49AA28000736B3 /* Stengt-tunnel-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Stengt-tunnel-Info.plist"; sourceTree = SOURCE_ROOT; };
 		B08428BE2C6103E900EF23ED /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		B0C85D032A7A4FF1004EC4B8 /* Stengt tunnel.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Stengt tunnel.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -173,8 +183,10 @@
 				7D7EA31BC8FA3E4B8895DBE5 /* HomeView.swift */,
 				4E15CC9576F9FB6B2EB36457 /* LiveCard.swift */,
 				FF1F6324CAF56B77A86AD837 /* MapScreen.swift */,
+				7C2E4B1A60D84F39B200000A /* PlaceSheet.swift */,
 				AB925F6C38F735DC25662564 /* PlusView.swift */,
 				5E1A7C3090B24D6F8A110006 /* ReminderButton.swift */,
+				7C2E4B1A60D84F39B2000008 /* RouteScreen.swift */,
 				C5AF3838863FFAC01B410BDE /* StatusViews.swift */,
 				CA1148132EFB0BDBEE505E8B /* Theme.swift */,
 				7AC1D54211D3A7E24ABD41E7 /* TrafficLight.swift */,
@@ -191,7 +203,9 @@
 				D3C0A3E959D53450B6BE37F6 /* FavoriteStore.swift */,
 				1AAF65C521D719E2C5185147 /* LiveConnection.swift */,
 				2A802CB975391ADFFE5FE779 /* LocationManager.swift */,
+				7C2E4B1A60D84F39B2000006 /* PlaceSearch.swift */,
 				5E1A7C3090B24D6F8A110004 /* ReminderStore.swift */,
+				7C2E4B1A60D84F39B2000004 /* RoutePlanner.swift */,
 				C228E7464F9138EAFE17DD2C /* TunnelStore.swift */,
 			);
 			name = Data;
@@ -243,6 +257,7 @@
 				1CD7765DC4C000023538ADE7 /* Live.swift */,
 				A18A9E6580C77C6C5E11A8D8 /* Models.swift */,
 				5E1A7C3090B24D6F8A110002 /* Reminders.swift */,
+				7C2E4B1A60D84F39B2000002 /* RouteMatch.swift */,
 				5C3F7F2928459123D9B92880 /* Search.swift */,
 				CEB2279D5943CD7296C223D7 /* Status.swift */,
 				C133D90D77C2DD41B0288EAF /* StatusText.swift */,
@@ -358,6 +373,11 @@
 				3939408ED078760931B82686 /* DebugLaunch.swift in Sources */,
 				B7B1283C670F06ED72BBBC3D /* Live.swift in Sources */,
 				6C90E2B07481F06C1E3D2E03 /* LiveConnection.swift in Sources */,
+				7C2E4B1A60D84F39B2000009 /* PlaceSheet.swift in Sources */,
+				7C2E4B1A60D84F39B2000007 /* RouteScreen.swift in Sources */,
+				7C2E4B1A60D84F39B2000005 /* PlaceSearch.swift in Sources */,
+				7C2E4B1A60D84F39B2000003 /* RoutePlanner.swift in Sources */,
+				7C2E4B1A60D84F39B2000001 /* RouteMatch.swift in Sources */,
 				8B469BD5FC286E71FA64D4BE /* LiveCard.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

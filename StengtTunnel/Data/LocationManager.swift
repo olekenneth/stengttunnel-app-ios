@@ -3,7 +3,8 @@
 //  Stengt tunnel
 //
 //  The position is used on the device only, to sort tunnels by distance and
-//  to centre the map.
+//  to centre the map. A route from the user's position is the exception:
+//  there Apple Maps finds the position itself (see RoutePlanner).
 //
 
 import CoreLocation
@@ -16,6 +17,9 @@ final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelega
 
     @Published var location: CLLocation?
     @Published var denied = false
+    @Published private(set) var allowed = false
+    /// The user has turned off the precise position for the app.
+    @Published private(set) var approximate = false
 
     private override init() {
         super.init()
@@ -43,6 +47,8 @@ final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelega
 
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         denied = manager.authorizationStatus == .denied || manager.authorizationStatus == .restricted
+        allowed = manager.authorizationStatus == .authorizedWhenInUse || manager.authorizationStatus == .authorizedAlways
+        approximate = manager.accuracyAuthorization == .reducedAccuracy
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
