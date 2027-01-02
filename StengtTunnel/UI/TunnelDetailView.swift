@@ -31,7 +31,15 @@ struct TunnelDetailView: View {
 
     /// Reactions are live only for tunnels in the register, and only while the screen is in front.
     private var wantsLive: Bool {
-        tunnel != nil && scenePhase == .active
+        // Not `.active`: the question about the position makes the app inactive for a moment.
+        tunnel != nil && scenePhase != .background
+    }
+
+    private var sight: QueueMarker.Sight {
+        let status = store.status(for: slug)
+        guard !store.failed, !status.degraded else { return .unclear }
+        if status.isClosed { return .closed }
+        return status.kind == .open ? .open : .unclear
     }
 
     private var tunnel: Tunnel? { store.tunnel(slug) }
@@ -48,7 +56,7 @@ struct TunnelDetailView: View {
 
                 actions(status)
 
-                LiveCard(live: live)
+                LiveCard(live: live, lat: tunnel?.lat, lon: tunnel?.lon, tunnelClosed: status.isClosed)
 
                 if status.degraded, let note = store.sourceNote {
                     Notice(text: note)
@@ -105,6 +113,10 @@ struct TunnelDetailView: View {
             } else {
                 live.stop()
             }
+        }
+        // Every refresh says what the status is, also when it is the same.
+        .onChange(of: store.clock) {
+            live.see(sight)
         }
         .onDisappear {
             store.unwatchMessages(slug)

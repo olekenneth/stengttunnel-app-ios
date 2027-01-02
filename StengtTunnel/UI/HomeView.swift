@@ -18,6 +18,8 @@ struct HomeView: View {
     @ObservedObject private var plus = PlusStore.shared
     @ObservedObject private var location = LocationManager.shared
     @ObservedObject private var router = AppRouter.shared
+    @ObservedObject private var pulse = PulseStore.shared
+    @Environment(\.scenePhase) private var scenePhase
 
     @State private var path: [String] = DebugLaunch.tunnel.map { [$0] } ?? []
     @State private var searchText = DebugLaunch.search ?? ""
@@ -69,6 +71,9 @@ struct HomeView: View {
             }
         }
         .tint(Theme.onSky)
+        .task(id: followsPulse) {
+            if followsPulse { await pulse.follow() }
+        }
         .onChange(of: router.tunnel, initial: true) { _, slug in
             guard let slug else { return }
             path = [slug]
@@ -79,6 +84,10 @@ struct HomeView: View {
                 location.updateLocation()
             }
         }
+    }
+
+    private var followsPulse: Bool {
+        scenePhase == .active && path.isEmpty && !favorites.favorites.isEmpty
     }
 
     private var showsSearch: Bool {
@@ -148,7 +157,8 @@ struct HomeView: View {
         let tunnel = store.tunnel(favorite.urlFriendly)
         let name = tunnel?.name ?? favorite.roadName
         if FavoriteRules.isUnlocked(index: index, hasPlus: plus.isActive) {
-            StatusCard(name: name, status: store.status(for: favorite.urlFriendly))
+            StatusCard(name: name, status: store.status(for: favorite.urlFriendly),
+                       pulse: pulse.tunnels[favorite.urlFriendly])
                 .background(
                     // A link without the list's own disclosure arrow.
                     NavigationLink(value: favorite.urlFriendly) { EmptyView() }.opacity(0)

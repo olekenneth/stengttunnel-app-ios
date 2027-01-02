@@ -88,6 +88,23 @@ struct APIClient {
         }
     }
 
+    /// Reactions and queues at every tunnel, from the live service.
+    func pulse() async throws -> Pulse {
+        guard let url = URL(string: "https://live.stengttunnel.no/pulse") else { throw APIError.badURL }
+        let (data, response) = try await session.data(from: url)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        guard status == 200 else { throw APIError.badStatus(status) }
+        return try decoder.decode(Pulse.self, from: data)
+    }
+
+    /// How many have looked at the tunnel in the apps in the last two minutes. Only used for the cars in the live card.
+    func activity(slug: String) async throws -> Int {
+        struct Activity: Decodable { var users: Int }
+        let (data, http) = try await get("/v3/activity/" + slugPath(slug))
+        guard http.statusCode == 200 else { throw APIError.badStatus(http.statusCode) }
+        return try decoder.decode(Activity.self, from: data).users
+    }
+
     /// Statens vegvesen's messages for one tunnel, and the old API's own status.
     func legacy(slug: String, timeout: TimeInterval? = nil) async throws -> LegacyStatus {
         let (data, http) = try await get("/" + slugPath(slug) + "/v2", timeout: timeout)

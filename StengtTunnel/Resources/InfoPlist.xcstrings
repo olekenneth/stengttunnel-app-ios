@@ -7,13 +7,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To help you find the closest tunnels, we need access to your location. It is used only on your device, except when you ask for a route from your position: then it is sent to Apple Maps to find the way."
+            "value" : "To help you find the closest tunnels, we need access to your location. It is used only on your device, except when you ask for a route from your position: then it is sent to Apple Maps to find the way. When you say that you stand in the queue at a tunnel, the app checks on your device whether you are near it and whether you drive off, and sends only yes or no."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "For å finne tunnelene nærmest deg trenger vi tilgang til posisjonen din. Den brukes bare på enheten din, bortsett fra når du ber om en rute fra der du er: da sendes den til Apple Kart for å finne veien."
+            "value" : "For å finne tunnelene nærmest deg trenger vi tilgang til posisjonen din. Den brukes bare på enheten din, bortsett fra når du ber om en rute fra der du er: da sendes den til Apple Kart for å finne veien. Når du sier at du står i kø ved en tunnel, sjekker appen på enheten din om du er i nærheten og om du kjører videre, og sender bare ja eller nei."
           }
         }
       }

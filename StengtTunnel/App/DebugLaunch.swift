@@ -15,6 +15,8 @@
 //      -debugPlus YES              behave as with Stengt tunnel+
 //      -debugNoAds YES             no consent form and no ads
 //      -debugLive YES              made-up reactions on the tunnel screen, and no connection
+//      -debugQueue YES             with -debugLive: five say they stand in the queue, and so do you
+//      -debugPulse <slug>          made-up reactions and a queue on this saved tunnel's card
 //      -debugAsk <name>            what Siri answers about a tunnel, or about the saved ones with "mine"
 //      -debugReminder <slug>       made-up planned closures for a tunnel, a reminder before the first, and the
 //                                  tunnel opened as from the notification
@@ -44,6 +46,8 @@ enum DebugLaunch {
     static var plus: Bool { UserDefaults.standard.bool(forKey: "debugPlus") }
     static var noAds: Bool { UserDefaults.standard.bool(forKey: "debugNoAds") }
     static var live: Bool { UserDefaults.standard.bool(forKey: "debugLive") }
+    static var queue: Bool { UserDefaults.standard.bool(forKey: "debugQueue") }
+    static var pulse: String? { UserDefaults.standard.string(forKey: "debugPulse") }
     static var ask: String? { UserDefaults.standard.string(forKey: "debugAsk") }
     static var reminder: String? { UserDefaults.standard.string(forKey: "debugReminder") }
     static var scroll: Double? { Double(UserDefaults.standard.string(forKey: "startScroll") ?? "") }
@@ -71,6 +75,8 @@ enum DebugLaunch {
     static let plus = false
     static let noAds = false
     static let live = false
+    static let queue = false
+    static let pulse: String? = nil
     static let reminder: String? = nil
     static let scroll: Double? = nil
 #endif

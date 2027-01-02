@@ -22,7 +22,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>To help you find the closest tunnels, we need access to your location. It is used only on your device, except when you ask for a route from your position: then it is sent to Apple Maps to find the way.</string>
+	<string>To help you find the closest tunnels, we need access to your location. It is used only on your device, except when you ask for a route from your position: then it is sent to Apple Maps to find the way. When you say that you stand in the queue at a tunnel, the app checks on your device whether you are near it and whether you drive off, and sends only yes or no.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>
