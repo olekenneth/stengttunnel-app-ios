@@ -1,0 +1,58 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Ask ${applicationName} about ${tunnel}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Ask ${applicationName} about ${tunnel}",
+              "Check ${tunnel} in ${applicationName}",
+              "Is ${tunnel} closed in ${applicationName}",
+              "Check a tunnel in ${applicationName}"
+            ]
+          }
+        },
+        "nb" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Spør ${applicationName} om ${tunnel}",
+              "Sjekk ${tunnel} i ${applicationName}",
+              "Er ${tunnel} stengt i ${applicationName}",
+              "Sjekk en tunnel i ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Ask ${applicationName} about my tunnels" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Ask ${applicationName} about my tunnels",
+              "Check my tunnels in ${applicationName}",
+              "Are my tunnels open in ${applicationName}"
+            ]
+          }
+        },
+        "nb" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Spør ${applicationName} om tunnelene mine",
+              "Sjekk tunnelene mine i ${applicationName}",
+              "Er tunnelene mine åpne i ${applicationName}"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
