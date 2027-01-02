@@ -80,22 +80,40 @@ final class LiveQueueTests: XCTestCase {
 
     /// Changes the picture at random and looks at every frame: no car jumps, and none comes too close.
     func testCarsNeverTouch() {
-        var random = SystemRandomNumberGenerator()
-        for width in [320.0, 358, 600] {
+        for seed in 1...UInt64(ProcessInfo.processInfo.environment["SEEDS"] ?? "4")! {
+            var random = Seeded(state: seed)
+            let width = [320.0, 358, 600][Int(seed % 3)]
+            var log: [String] = []
             var road = QueueRoad()
             road.set(width: width, count: 7, flows: true, own: false)
             for frame in 0..<30_000 {
                 if frame % 97 == 0, Int.random(in: 0..<3, using: &random) == 0 {
                     let own = Int.random(in: 0..<3, using: &random) == 0
-                    road.set(width: width, count: Int.random(in: 0...10, using: &random), flows: !own && Bool.random(using: &random), own: own)
+                    let count = Int.random(in: 0...10, using: &random), flows = !own && Bool.random(using: &random)
+                    road.set(width: width, count: count, flows: flows, own: own)
+                    log.append("\(frame): \(count) \(flows ? "flows" : "queue") \(own ? "own" : "")")
                 }
                 road.step(1.0 / 30)
                 let seen = (road.cars + (road.ownCar.map { [$0] } ?? [])).sorted { $0.x > $1.x }
                 for (a, b) in zip(seen, seen.dropFirst()) {
-                    XCTAssertGreaterThanOrEqual(a.x - b.x, road.spacing - 3.5, "width \(width) frame \(frame)")
+                    guard a.x - b.x < road.spacing - 3.5 else { continue }
+                    XCTFail("seed \(seed) frame \(frame) after \(log.suffix(4)): \(a) \(b)")
+                    return
                 }
                 XCTAssertLessThanOrEqual(road.cars.count, 24)
             }
+        }
+    }
+
+    /// The same numbers every time, so a failure can be found again.
+    private struct Seeded: RandomNumberGenerator {
+        var state: UInt64
+        mutating func next() -> UInt64 {
+            state &+= 0x9E37_79B9_7F4A_7C15
+            var z = state
+            z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
+            z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
+            return z ^ (z >> 31)
         }
     }
 

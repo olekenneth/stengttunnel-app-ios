@@ -259,8 +259,10 @@ struct QueueRoad {
         }
 
         ownCar?.age += time
-        if wantsOwn, ownCar == nil, !cars.contains(where: { abs($0.x - place(0)) < spacing - 1 }) {
-            ownCar = Car(style: 0, x: place(0), own: true)
+        // The own car shows when its place is free, and the cars that drive on have passed it.
+        let mine = place(0), room = spacing - 1
+        if wantsOwn, ownCar == nil, !cars.contains(where: { $0.leaving ? $0.x < mine + room : abs($0.x - mine) < room }) {
+            ownCar = Car(style: 0, x: mine, own: true)
         }
     }
 
