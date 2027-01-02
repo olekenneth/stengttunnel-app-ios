@@ -88,6 +88,15 @@ struct APIClient {
         }
     }
 
+    /// Reactions and queues at every tunnel, from the live service.
+    func pulse() async throws -> Pulse {
+        guard let url = URL(string: "https://live.stengttunnel.no/pulse") else { throw APIError.badURL }
+        let (data, response) = try await session.data(from: url)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        guard status == 200 else { throw APIError.badStatus(status) }
+        return try decoder.decode(Pulse.self, from: data)
+    }
+
     /// How many have looked at the tunnel in the apps in the last two minutes. Only used for the cars in the live card.
     func activity(slug: String) async throws -> Int {
         struct Activity: Decodable { var users: Int }

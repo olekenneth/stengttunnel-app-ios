@@ -51,9 +51,12 @@ struct StatusCard: View {
     var status: TunnelStatus
     /// The arrow that says the card can be tapped.
     var showsArrow = true
+    /// What people say at the tunnel right now, also when the status has not changed.
+    var pulse: TunnelPulse?
 
     var body: some View {
         let locked = status.kind == .locked
+        let queue = locked ? 0 : pulse?.queueing ?? 0
         HStack(alignment: .center, spacing: 14) {
             if locked {
                 Image(systemName: "lock.fill")
@@ -81,6 +84,9 @@ struct StatusCard: View {
                 }
             }
             Spacer(minLength: 0)
+            if !locked, let pulse, !pulse.isEmpty {
+                PulseCorner(pulse: pulse)
+            }
             if showsArrow {
                 Image(systemName: "chevron.right")
                     .font(.footnote.weight(.bold))
@@ -89,12 +95,68 @@ struct StatusCard: View {
         }
         .foregroundStyle(locked ? Theme.lockedText : .white)
         .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(.top, 12)
+        .padding(.bottom, queue > 0 ? 34 : 12)
         .frame(maxWidth: .infinity, minHeight: 108, alignment: .leading)
+        .overlay(alignment: .bottom) {
+            if queue > 0 {
+                QueueStrip(count: queue)
+            }
+        }
         .background(Theme.field(status.kind), in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
         .shadow(color: Color(hex: 0x0F1B26).opacity(0.12), radius: 6, x: 0, y: 2)
         .contentShape(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// The two most used reactions in the last half hour, and how many say they stand in the queue.
+private struct PulseCorner: View {
+    var pulse: TunnelPulse
+
+    var body: some View {
+        let counts = pulse.counts
+        VStack(alignment: .trailing, spacing: 1) {
+            if !counts.isEmpty {
+                Text(verbatim: counts.prefix(2).map { "\($0.reaction.emoji) \($0.count)" }.joined(separator: "  "))
+                    .font(.subheadline.weight(.bold))
+                    .contentTransition(.numericText())
+                    .accessibilityLabel(Text(verbatim: counts.map { "\($0.reaction.title) \($0.count)" }.joined(separator: ", ")))
+                Text("last 30 min")
+                    .font(.caption2)
+            }
+            if pulse.queueing > 0 {
+                Text(String(format: NSLocalizedString("%lld in the queue", comment: "Those who say they stand in the queue at the tunnel"), pulse.queueing))
+                    .font(.caption.weight(.semibold))
+            }
+        }
+        .monospacedDigit()
+        .fixedSize()
+        .animation(.default, value: pulse)
+    }
+}
+
+/// One car for each who stands in the queue, bumper to bumper towards the tunnel. A long queue runs out of the card.
+private struct QueueStrip: View {
+    var count: Int
+
+    var body: some View {
+        HStack(alignment: .bottom, spacing: 1) {
+            ForEach((0..<min(count, 14)).reversed(), id: \.self) { index in
+                Image("QueueCar\(index % 8)")
+                    .resizable()
+                    .frame(width: 26, height: 14)
+            }
+            Image("QueuePortal")
+                .resizable()
+                .frame(width: 36, height: 26)
+        }
+        .fixedSize()
+        .padding(.trailing, 16)
+        .frame(maxWidth: .infinity, alignment: .trailing)
+        .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.12)],
+                             startPoint: .leading, endPoint: .trailing))
+        .accessibilityHidden(true)
     }
 }
 

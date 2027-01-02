@@ -1049,6 +1049,17 @@
         }
       }
     },
+    "last 30 min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "siste 30 min"
+          }
+        }
+      }
+    },
     "Latest unplanned closures" : {
       "extractionState" : "manual",
       "localizations" : {

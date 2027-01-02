@@ -103,6 +103,7 @@ jobs:
         shoot route-search -debugNoAds YES -startTab 3 -startPlaceSearch "Lillehammer"
         shoot plus -debugNoAds YES -startTab 2
         shoot search-distance -debugNoAds YES -startSearch tunnel -startSort distance
+        shoot home-pulse -debugPlus YES -debugPulse oslofjordtunnelen
         shoot home-with-plus -debugPlus YES
         shoot siri-one -debugNoAds YES -debugAsk "Lærdal tunnelen"
         shoot siri-mine -debugPlus YES -debugAsk mine
