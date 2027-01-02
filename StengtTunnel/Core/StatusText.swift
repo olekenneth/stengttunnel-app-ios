@@ -64,6 +64,11 @@ struct StatusText {
         return formatter { $0.setLocalizedDateFormatFromTemplate(sameYear ? "dMMMM" : "dMMMMy") }.string(from: date)
     }
 
+    /// "des."
+    func shortMonth(_ date: Date) -> String {
+        formatter { $0.dateFormat = "LLL" }.string(from: date)
+    }
+
     /// "i kveld kl. 22:00", "i morgen kl. 01:00", "torsdag kl. 22:00", else "18. desember kl. 22:00".
     func relativeWhen(_ date: Date, now: Date) -> String {
         let time = clock(date)

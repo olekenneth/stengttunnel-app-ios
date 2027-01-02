@@ -17,7 +17,8 @@
 //      -debugLive YES              made-up reactions on the tunnel screen, and no connection
 //      -debugAsk <name>            what Siri answers about a tunnel, or about the saved ones with "mine"
 //      -debugReminder <slug>       made-up planned closures for a tunnel, a reminder before the first, and the
-//                                  tunnel opened as from the notification, scrolled to the end
+//                                  tunnel opened as from the notification
+//      -startScroll <0–1>          the tunnel's screen scrolled this far down, with the history's details open
 //
 
 import Foundation
@@ -45,6 +46,7 @@ enum DebugLaunch {
     static var live: Bool { UserDefaults.standard.bool(forKey: "debugLive") }
     static var ask: String? { UserDefaults.standard.string(forKey: "debugAsk") }
     static var reminder: String? { UserDefaults.standard.string(forKey: "debugReminder") }
+    static var scroll: Double? { Double(UserDefaults.standard.string(forKey: "startScroll") ?? "") }
 
     /// Two nights in a row at 22:00, three days ahead.
     static func madeUpClosures(now: Date = Date()) -> [ClosureWindow] {
@@ -70,5 +72,6 @@ enum DebugLaunch {
     static let noAds = false
     static let live = false
     static let reminder: String? = nil
+    static let scroll: Double? = nil
 #endif
 }

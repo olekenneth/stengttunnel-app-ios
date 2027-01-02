@@ -119,23 +119,6 @@
         }
       }
     },
-    "%@: one tube closes %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@: one tube closes %2$@"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@: ett løp stenger %2$@"
-          }
-        }
-      }
-    },
     "%@ is partly closed." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -169,6 +152,90 @@
         }
       }
     },
+    "%@: one tube closes %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: one tube closes %2$@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: ett løp stenger %2$@"
+          }
+        }
+      }
+    },
+    "%lld h" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld t"
+          }
+        }
+      }
+    },
+    "%lld h %lld min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld h %2$lld min"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld t %2$lld min"
+          }
+        }
+      }
+    },
+    "%lld min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        }
+      }
+    },
+    "%lld of the %lld started between %@ and %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of the %2$lld started between %3$@ and %4$@."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld av de %2$lld startet mellom kl. %3$@ og %4$@."
+          }
+        }
+      }
+    },
+    "%lld planned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld planlagte"
+          }
+        }
+      }
+    },
     "%lld road users report that the tunnel is closed (last at %@). Not confirmed by Statens vegvesen." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -193,6 +260,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld trafikanter melder at tunnelen er stengt. Ikke bekreftet av Statens vegvesen."
+          }
+        }
+      }
+    },
+    "%lld unplanned closures since %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld unplanned closures since %2$@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld uplanlagte stenginger siden %2$@"
           }
         }
       }
@@ -230,6 +314,28 @@
         }
       }
     },
+    "15–30 min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15–30 min"
+          }
+        }
+      }
+    },
+    "1–3 hours" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1–3 timer"
+          }
+        }
+      }
+    },
     "3 hours before" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -237,6 +343,45 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "3 timer før"
+          }
+        }
+      }
+    },
+    "30–60 min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30–60 min"
+          }
+        }
+      }
+    },
+    "About %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omtrent %@"
+          }
+        }
+      }
+    },
+    "About %@ and %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About %1$@ and %2$@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omtrent %1$@ og %2$@"
           }
         }
       }
@@ -259,6 +404,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Personvernvalg for annonser"
+          }
+        }
+      }
+    },
+    "After an unplanned closure it has opened again within an hour %lld of %lld times, and within 15 minutes %lld of %lld times." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After an unplanned closure it has opened again within an hour %1$lld of %2$lld times, and within 15 minutes %3$lld of %4$lld times."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etter en uplanlagt stenging har tunnelen åpnet igjen innen én time %1$lld av %2$lld ganger, og innen 15 minutter %3$lld av %4$lld ganger."
           }
         }
       }
@@ -318,6 +480,17 @@
         }
       }
     },
+    "Applies to one direction" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gjelder én kjøreretning"
+          }
+        }
+      }
+    },
     "Both of your tunnels are open." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -358,6 +531,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Avbryt"
+          }
+        }
+      }
+    },
+    "Causes and latest closures" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Årsaker og siste stenginger"
           }
         }
       }
@@ -577,6 +761,51 @@
         }
       }
     },
+    "Counted from %lld unplanned closures since %@, which is too few to say what is usual." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Counted from %1$lld unplanned closures since %2$@, which is too few to say what is usual."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regnet ut fra %1$lld uplanlagte stenginger siden %2$@, som er for få til å si hva som er vanlig."
+          }
+        }
+      }
+    },
+    "Counted from %lld unplanned closures since %@. The longest lasted %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Counted from %1$lld unplanned closures since %2$@. The longest lasted %3$@."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regnet ut fra %1$lld uplanlagte stenginger siden %2$@. Den lengste varte %3$@."
+          }
+        }
+      }
+    },
+    "Counted from Statens vegvesen's traffic messages, for closures that are over. It does not say how long a closure going on now will last." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallene er regnet ut fra Statens vegvesens trafikkmeldinger og gjelder stenginger som er over. De sier ikke hvor lenge en stenging som pågår nå, vil vare."
+          }
+        }
+      }
+    },
     "day" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -643,6 +872,34 @@
         }
       }
     },
+    "From %@ to %@ when the tunnel has closed without warning." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From %1$@ to %2$@ when the tunnel has closed without warning."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fra %1$@ til %2$@ når tunnelen har stengt uten forvarsel."
+          }
+        }
+      }
+    },
+    "From Statens vegvesen's road database (NVDB). It is not certain that this detour is in use now. Follow the signs on the road." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fra Statens vegvesens vegdatabank (NVDB). Det er ikke sikkert at denne omkjøringen brukes nå. Følg skilting og anvisninger på veien."
+          }
+        }
+      }
+    },
     "Frustrated" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -665,6 +922,45 @@
         }
       }
     },
+    "Half of the %lld unplanned closures since %@ lasted between %@ and %@. The longest lasted %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Half of the %1$lld unplanned closures since %2$@ lasted between %3$@ and %4$@. The longest lasted %5$@."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halvparten av de %1$lld uplanlagte stengingene siden %2$@ varte mellom %3$@ og %4$@. Den lengste varte %5$@."
+          }
+        }
+      }
+    },
+    "How long is %@ closed?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvor lenge er %@ stengt?"
+          }
+        }
+      }
+    },
+    "How often is %@ closed?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvor ofte er %@ stengt?"
+          }
+        }
+      }
+    },
     "Is %@ closed?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -676,6 +972,17 @@
         }
       }
     },
+    "Latest unplanned closures" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siste uplanlagte stenginger"
+          }
+        }
+      }
+    },
     "Length" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -683,6 +990,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lengde"
+          }
+        }
+      }
+    },
+    "length not known" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "varighet ukjent"
+          }
+        }
+      }
+    },
+    "Light vehicles only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bare for lette kjøretøy"
           }
         }
       }
@@ -720,6 +1049,17 @@
         }
       }
     },
+    "Local detour" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokal omkjøring"
+          }
+        }
+      }
+    },
     "Long-term closures, winter closures and roadworks (%lld)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -738,6 +1078,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vær obs på"
+          }
+        }
+      }
+    },
+    "Main detour" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overordnet omkjøring"
           }
         }
       }
@@ -863,6 +1214,17 @@
         }
       }
     },
+    "No recorded closures since %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen registrerte stenginger siden %@"
+          }
+        }
+      }
+    },
     "No reported closures" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -892,6 +1254,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ingen lagrede tunneler"
+          }
+        }
+      }
+    },
+    "No unplanned closures since %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen uplanlagte stenginger siden %@"
           }
         }
       }
@@ -929,6 +1302,17 @@
         }
       }
     },
+    "one planned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "én planlagt"
+          }
+        }
+      }
+    },
     "One tube" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -936,6 +1320,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ett løp"
+          }
+        }
+      }
+    },
+    "one tube" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ett løp"
           }
         }
       }
@@ -969,6 +1364,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ett løp eller én retning stengt"
+          }
+        }
+      }
+    },
+    "One unplanned closure since %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Én uplanlagt stenging siden %@"
           }
         }
       }
@@ -1017,6 +1423,17 @@
         }
       }
     },
+    "Over 3 hours" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Over 3 timer"
+          }
+        }
+      }
+    },
     "overnight at %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1046,6 +1463,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Delvis stengt"
+          }
+        }
+      }
+    },
+    "per week" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "per uke"
           }
         }
       }
@@ -1090,6 +1518,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planlagte stenginger"
+          }
+        }
+      }
+    },
+    "Planned closures, for example for maintenance, usually last %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planlagte stenginger, for eksempel for vedlikehold, varer vanligvis %@."
+          }
+        }
+      }
+    },
+    "Planned detour when the tunnel closes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planlagt omkjøring ved stenging"
           }
         }
       }
@@ -1375,6 +1825,28 @@
         }
       }
     },
+    "See the detour on a map" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se omkjøringen på kart"
+          }
+        }
+      }
+    },
+    "See the planned detour on a map" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se planlagt omkjøring på kart"
+          }
+        }
+      }
+    },
     "See what is closed now" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1640,17 +2112,6 @@
         }
       }
     },
-    "The plan can change. Check the status before you drive." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Planen kan endre seg. Sjekk statusen før du kjører."
-          }
-        }
-      }
-    },
     "The other %lld are open." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1658,6 +2119,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De andre %lld er åpne."
+          }
+        }
+      }
+    },
+    "The plan can change. Check the status before you drive." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planen kan endre seg. Sjekk statusen før du kjører."
           }
         }
       }
@@ -1882,6 +2354,17 @@
         }
       }
     },
+    "Tubes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Løp"
+          }
+        }
+      }
+    },
     "Tunnel" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1915,6 +2398,17 @@
         }
       }
     },
+    "Tunnels nearby" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunneler i nærheten"
+          }
+        }
+      }
+    },
     "Tunnels: %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1922,6 +2416,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tunneler: %lld"
+          }
+        }
+      }
+    },
+    "Under 15 min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Under 15 min"
+          }
+        }
+      }
+    },
+    "Unknown cause" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukjent årsak"
           }
         }
       }
@@ -1937,6 +2453,23 @@
         }
       }
     },
+    "Unplanned closures per week for the last %lld weeks, at most %lld in one week" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unplanned closures per week for the last %1$lld weeks, at most %2$lld in one week"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uplanlagte stenginger per uke de siste %1$lld ukene, høyst %2$lld i én uke"
+          }
+        }
+      }
+    },
     "until about %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1944,6 +2477,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "til ca. %@"
+          }
+        }
+      }
+    },
+    "Usually %@ when the tunnel closes without warning." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vanligvis %@ når tunnelen stenger uten forvarsel."
           }
         }
       }
@@ -1992,6 +2536,28 @@
         }
       }
     },
+    "When does %@ open again?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når åpner %@ igjen?"
+          }
+        }
+      }
+    },
+    "When Statens vegvesen says when the tunnel opens, the time is in the status at the top." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når Statens vegvesen oppgir når tunnelen åpner, står tidspunktet i statusen øverst."
+          }
+        }
+      }
+    },
     "Where are you going?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2021,6 +2587,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hvilken tunnel?"
+          }
+        }
+      }
+    },
+    "Why does %@ close?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvorfor stenger %@?"
           }
         }
       }

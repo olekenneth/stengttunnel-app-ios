@@ -2,8 +2,8 @@
 //  TunnelDetailView.swift
 //  Stengt tunnel
 //
-//  One tunnel: the status, Statens vegvesen's messages and the planned
-//  closures.
+//  One tunnel: the status, Statens vegvesen's messages, the planned
+//  closures, detours, the history and the tunnels nearby.
 //
 
 import SwiftUI
@@ -13,7 +13,9 @@ struct TunnelDetailView: View {
 
     @ObservedObject private var store = TunnelStore.shared
     @ObservedObject private var favorites = FavoriteStore.shared
+    @ObservedObject private var plus = PlusStore.shared
     @StateObject private var live: LiveConnection
+    @StateObject private var more: TunnelExtrasLoader
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var showPlus = false
@@ -24,6 +26,7 @@ struct TunnelDetailView: View {
     init(slug: String) {
         self.slug = slug
         _live = StateObject(wrappedValue: LiveConnection(slug: slug))
+        _more = StateObject(wrappedValue: TunnelExtrasLoader(slug: slug))
     }
 
     /// Reactions are live only for tunnels in the register, and only while the screen is in front.
@@ -56,6 +59,7 @@ struct TunnelDetailView: View {
 
                 if status.isClosed {
                     ongoing
+                    detours
                 }
                 messages
                 planned
@@ -63,13 +67,19 @@ struct TunnelDetailView: View {
 
                 AdSlot(size: .rectangle)
 
+                if let history = more.history {
+                    DurationCard(name: name, history: history, now: store.clock)
+                    FrequencyCard(name: name, history: history, now: store.clock)
+                }
+                nearby
+
                 Text("Not an official service. The status is derived from Statens vegvesen's traffic messages. Follow the signs and signals on the road.")
                     .font(.footnote)
                     .foregroundStyle(Theme.muted)
             }
             .padding(16)
         }
-        .defaultScrollAnchor(DebugLaunch.reminder == nil ? nil : .bottom)
+        .defaultScrollAnchor(DebugLaunch.scroll.map { UnitPoint(x: 0.5, y: $0) })
         .background(Theme.background)
         .navigationTitle(Text(verbatim: name))
         .navigationBarTitleDisplayMode(.inline)
@@ -77,9 +87,14 @@ struct TunnelDetailView: View {
         .toolbarBackground(.visible, for: .navigationBar)
         .refreshable {
             await store.refreshNow(messagesFor: slug)
+            // In a task of its own, as in `refreshNow`.
+            await Task { await more.load() }.value
         }
         .task(id: slug) {
             await store.loadMessages(for: slug)
+        }
+        .task(id: slug) {
+            await more.load()
         }
         .onAppear {
             store.watchMessages(slug)
@@ -191,6 +206,45 @@ struct TunnelDetailView: View {
         return what + " · " + StatusText.current.sinceText(event.start, now: store.clock)
     }
 
+    // MARK: - Detours
+
+    private var detourMap: URL? {
+        more.extras?.hasDetourMap == true ? URL(string: "https://stengttunnel.no/" + slug + "/omkjoring") : nil
+    }
+
+    @ViewBuilder
+    private var detours: some View {
+        if let list = more.extras?.detours, !list.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Planned detour when the tunnel closes")
+                    .font(.title3.weight(.heavy))
+                ForEach(Array(list.enumerated()), id: \.offset) { _, detour in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: detour.name)
+                            .font(.subheadline.weight(.bold))
+                        ForEach([detour.details, detour.note ?? ""].filter { !$0.isEmpty }, id: \.self) { line in
+                            Text(verbatim: line)
+                                .font(.subheadline)
+                                .foregroundStyle(Theme.muted)
+                        }
+                    }
+                }
+                if let detourMap {
+                    Link(destination: detourMap) {
+                        Label("See the detour on a map", systemImage: "map")
+                    }
+                    .buttonStyle(ActionButtonStyle())
+                }
+                Text("From Statens vegvesen's road database (NVDB). It is not certain that this detour is in use now. Follow the signs on the road.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.muted)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .foregroundStyle(Theme.text)
+            .card()
+        }
+    }
+
     // MARK: - Messages from Statens vegvesen
 
     @ViewBuilder
@@ -244,10 +298,25 @@ struct TunnelDetailView: View {
     @ViewBuilder
     private var planned: some View {
         let windows = StatusRules.upcoming(store.now(for: slug), now: store.clock).filter { $0.start > store.clock }
-        if !windows.isEmpty {
+        // Short stops within a period: listed, but not counted as closures.
+        let short = (store.now(for: slug)?.intermittent ?? []).filter { ($0.end ?? .distantFuture) > store.clock }.prefix(3)
+        if !windows.isEmpty || !short.isEmpty {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Planned closures")
                     .font(.title3.weight(.heavy))
+                ForEach(Array(short.enumerated()), id: \.offset) { _, window in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(StatusText.current.windowText(start: window.start, end: window.end, now: store.clock).capitalizedFirst)
+                            .font(.subheadline.weight(.bold))
+                            .monospacedDigit()
+                        Text([NSLocalizedString("Short closures", comment: "Status title"),
+                              window.directionText, window.comment.map(ClosureHistory.causeText)]
+                            .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
+                            .font(.subheadline)
+                            .foregroundStyle(Theme.muted)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
                 ForEach(Array(windows.prefix(8).enumerated()), id: \.offset) { _, window in
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -309,10 +378,46 @@ struct TunnelDetailView: View {
                         }
                         .font(.subheadline)
                     }
+                    if let detourMap {
+                        Link(destination: detourMap) {
+                            Label("See the planned detour on a map", systemImage: "map")
+                                .font(.subheadline.weight(.semibold))
+                                .frame(minHeight: 44)
+                        }
+                        .foregroundStyle(Theme.link)
+                    }
                 }
                 .foregroundStyle(Theme.text)
                 .card()
             }
+        }
+    }
+
+    // MARK: - Tunnels nearby
+
+    /// The status of other tunnels needs Stengt tunnel+, as in the search.
+    @ViewBuilder
+    private var nearby: some View {
+        let list = (more.extras?.nearby ?? []).prefix(6).compactMap { item in
+            store.tunnel(item.slug).map { (tunnel: $0, km: item.km) }
+        }
+        if !list.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Tunnels nearby")
+                    .font(.title3.weight(.heavy))
+                ForEach(list, id: \.tunnel.slug) { item in
+                    Divider()
+                    NavigationLink(value: item.tunnel.slug) {
+                        TunnelRow(tunnel: item.tunnel,
+                                  status: plus.isActive ? store.status(for: item.tunnel.slug) : nil,
+                                  distance: item.km * 1000)
+                            .frame(minHeight: 44)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .foregroundStyle(Theme.text)
+            .card()
         }
     }
 
@@ -327,6 +432,9 @@ struct TunnelDetailView: View {
         }
         if let length = tunnel.lengthM, length > 0 {
             facts.append((NSLocalizedString("Length", comment: "Fact about a tunnel"), Geo.distanceText(length)))
+        }
+        if let tubes = more.extras?.tubes, tubes > 1 {
+            facts.append((NSLocalizedString("Tubes", comment: "Fact about a tunnel: how many"), String(tubes)))
         }
         if let year = tunnel.openedYear {
             facts.append((NSLocalizedString("Opened", comment: "Fact about a tunnel: the year it opened"), String(year)))
