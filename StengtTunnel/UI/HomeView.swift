@@ -116,6 +116,7 @@ struct HomeView: View {
                     .plainRow()
                 }
                 if showsSiriTip {
+                    // Empty in a build without a signing team, as in CI: iOS does not register its shortcuts.
                     SiriTipView(intent: CheckMyTunnelsIntent(), isVisible: $showsSiriTip)
                         .plainRow()
                 }

@@ -104,12 +104,6 @@ jobs:
         xcrun simctl ui "$device" appearance dark
         shoot home-dark -debugNoAds YES
 
-        # With one saved tunnel the tip about Siri is in view. It is empty if iOS does not know the phrase.
-        echo '[{"id":"6F1B2C5E-93B6-4C3B-8F6B-3B0B6D0E2A11","roadName":"Oslofjordtunnelen","urlFriendly":"oslofjordtunnelen"}]' > "$data/Documents/favorites.data"
-        shoot siri-tip-dark -debugNoAds YES
-        xcrun simctl ui "$device" appearance light
-        shoot siri-tip -debugNoAds YES
-
     - name: Build as for release
       run: |
         set -o pipefail
