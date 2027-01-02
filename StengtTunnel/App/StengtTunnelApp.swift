@@ -5,9 +5,12 @@
 
 import GoogleMobileAds
 import SwiftUI
+import UserNotifications
 
 class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        // Must be in place before the launch is over, or a tap on a reminder that starts the app is lost.
+        UNUserNotificationCenter.current().delegate = ReminderDelegate.shared
         // The ads SDK is started by ConsentManager once consent is collected.
 #if DEBUG
         GADMobileAds.sharedInstance().requestConfiguration.testDeviceIdentifiers = ["dd2a8297212c345481b88d737efcb859", "39047ab61ba93265f45268e643febead"]
@@ -30,10 +33,10 @@ struct StengtTunnelApp: App {
 struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @ObservedObject private var consent = ConsentManager.shared
-    @State private var tab = DebugLaunch.tab
+    @ObservedObject private var router = AppRouter.shared
 
     var body: some View {
-        TabView(selection: $tab) {
+        TabView(selection: $router.tab) {
             HomeView()
                 .tabItem { Label("Tunnels", systemImage: "list.dash") }
                 .tag(0)
@@ -57,6 +60,13 @@ struct RootView: View {
         .onAppear {
             phaseChanged(scenePhase)
         }
+#if DEBUG
+        .task {
+            if let slug = DebugLaunch.reminder {
+                await ReminderStore.shared.startDemo(slug: slug)
+            }
+        }
+#endif
     }
 
     private func phaseChanged(_ phase: ScenePhase) {
@@ -65,6 +75,7 @@ struct RootView: View {
             TunnelStore.shared.retain("phone")
             consent.gatherIfNeeded()
             Task { await PlusStore.shared.refreshEntitlement() }
+            Task { await ReminderStore.shared.load() }
         case .background:
             TunnelStore.shared.release("phone")
         default:

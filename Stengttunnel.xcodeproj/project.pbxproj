@@ -42,6 +42,10 @@
 		EBA4B0A6A52F94AA87816F09 /* Search.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C3F7F2928459123D9B92880 /* Search.swift */; };
 		F690A3FA87B4D5A7E24CA4D1 /* TunnelDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 251A16AB9381FC0EC01E6E02 /* TunnelDetailView.swift */; };
 		FFD9480B121D49D6591D7CAD /* StatusText.swift in Sources */ = {isa = PBXBuildFile; fileRef = C133D90D77C2DD41B0288EAF /* StatusText.swift */; };
+		5E1A7C3090B24D6F8A110001 /* Reminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1A7C3090B24D6F8A110002 /* Reminders.swift */; };
+		5E1A7C3090B24D6F8A110003 /* ReminderStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1A7C3090B24D6F8A110004 /* ReminderStore.swift */; };
+		5E1A7C3090B24D6F8A110005 /* ReminderButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1A7C3090B24D6F8A110006 /* ReminderButton.swift */; };
+		5E1A7C3090B24D6F8A110007 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1A7C3090B24D6F8A110008 /* AppRouter.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -97,6 +101,10 @@
 		F1EE90014689015DE32AF81E /* ConsentManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ConsentManager.swift; sourceTree = "<group>"; };
 		F782DE5E668784083C670562 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		FF1F6324CAF56B77A86AD837 /* MapScreen.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MapScreen.swift; sourceTree = "<group>"; };
+		5E1A7C3090B24D6F8A110002 /* Reminders.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
+		5E1A7C3090B24D6F8A110004 /* ReminderStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReminderStore.swift; sourceTree = "<group>"; };
+		5E1A7C3090B24D6F8A110006 /* ReminderButton.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReminderButton.swift; sourceTree = "<group>"; };
+		5E1A7C3090B24D6F8A110008 /* AppRouter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -135,6 +143,7 @@
 		0D40856E2391B23243903A64 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				5E1A7C3090B24D6F8A110008 /* AppRouter.swift */,
 				97329D8B0B7532A31FF0990B /* DebugLaunch.swift */,
 				39EEEE656627B4B12E0F422A /* StengtTunnelApp.swift */,
 			);
@@ -176,6 +185,7 @@
 				FF1F6324CAF56B77A86AD837 /* MapScreen.swift */,
 				7C2E4B1A60D84F39B200000A /* PlaceSheet.swift */,
 				AB925F6C38F735DC25662564 /* PlusView.swift */,
+				5E1A7C3090B24D6F8A110006 /* ReminderButton.swift */,
 				7C2E4B1A60D84F39B2000008 /* RouteScreen.swift */,
 				C5AF3838863FFAC01B410BDE /* StatusViews.swift */,
 				CA1148132EFB0BDBEE505E8B /* Theme.swift */,
@@ -194,6 +204,7 @@
 				1AAF65C521D719E2C5185147 /* LiveConnection.swift */,
 				2A802CB975391ADFFE5FE779 /* LocationManager.swift */,
 				7C2E4B1A60D84F39B2000006 /* PlaceSearch.swift */,
+				5E1A7C3090B24D6F8A110004 /* ReminderStore.swift */,
 				7C2E4B1A60D84F39B2000004 /* RoutePlanner.swift */,
 				C228E7464F9138EAFE17DD2C /* TunnelStore.swift */,
 			);
@@ -245,6 +256,7 @@
 				601F9616A49573CD7092E188 /* Favorites.swift */,
 				1CD7765DC4C000023538ADE7 /* Live.swift */,
 				A18A9E6580C77C6C5E11A8D8 /* Models.swift */,
+				5E1A7C3090B24D6F8A110002 /* Reminders.swift */,
 				7C2E4B1A60D84F39B2000002 /* RouteMatch.swift */,
 				5C3F7F2928459123D9B92880 /* Search.swift */,
 				CEB2279D5943CD7296C223D7 /* Status.swift */,
@@ -336,20 +348,24 @@
 				579B2A069C3440BCF944F809 /* BannerView.swift in Sources */,
 				C5199024E126DEE32BF0B052 /* ConsentManager.swift in Sources */,
 				BCE1C3ABE0162088101A86BE /* StengtTunnelApp.swift in Sources */,
+				5E1A7C3090B24D6F8A110007 /* AppRouter.swift in Sources */,
 				527DF32CE714599D219BC02D /* CarPlaySceneDelegate.swift in Sources */,
 				DDEF8F3E10EF90042349CC53 /* Favorites.swift in Sources */,
 				A4D103266D2D86AE2C11A767 /* Models.swift in Sources */,
+				5E1A7C3090B24D6F8A110001 /* Reminders.swift in Sources */,
 				EBA4B0A6A52F94AA87816F09 /* Search.swift in Sources */,
 				02B019C99432F7081CC770C5 /* Status.swift in Sources */,
 				FFD9480B121D49D6591D7CAD /* StatusText.swift in Sources */,
 				82475D42297FF51909FFD6D8 /* APIClient.swift in Sources */,
 				AE26B83B49C10CCF8AA0D3FD /* FavoriteStore.swift in Sources */,
 				8808249C6FF7EC9A789C9CF8 /* LocationManager.swift in Sources */,
+				5E1A7C3090B24D6F8A110003 /* ReminderStore.swift in Sources */,
 				9210A33D258AAEAEDEA35568 /* TunnelStore.swift in Sources */,
 				57539D99ABBF9C453166E156 /* PlusStore.swift in Sources */,
 				30CC235C8F2CA36507F54BC3 /* HomeView.swift in Sources */,
 				1D880227BF73F248E3EDBB81 /* MapScreen.swift in Sources */,
 				4F0141F38F3A7279713E1E83 /* PlusView.swift in Sources */,
+				5E1A7C3090B24D6F8A110005 /* ReminderButton.swift in Sources */,
 				81880DD4D15C81F4509D34C3 /* StatusViews.swift in Sources */,
 				3A50C68123F05DC657DE6FDA /* Theme.swift in Sources */,
 				DFF485FB36C3096C97E34DCF /* TrafficLight.swift in Sources */,
