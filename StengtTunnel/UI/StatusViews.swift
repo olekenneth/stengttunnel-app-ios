@@ -49,6 +49,8 @@ struct StatusCard: View {
     var name: String
     var subtitle: String = ""
     var status: TunnelStatus
+    /// The arrow that says the card can be tapped.
+    var showsArrow = true
 
     var body: some View {
         let locked = status.kind == .locked
@@ -79,9 +81,11 @@ struct StatusCard: View {
                 }
             }
             Spacer(minLength: 0)
-            Image(systemName: "chevron.right")
-                .font(.footnote.weight(.bold))
-                .opacity(0.7)
+            if showsArrow {
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.bold))
+                    .opacity(0.7)
+            }
         }
         .foregroundStyle(locked ? Theme.lockedText : .white)
         .padding(.horizontal, 16)

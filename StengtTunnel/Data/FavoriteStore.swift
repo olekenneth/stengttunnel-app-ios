@@ -29,6 +29,8 @@ final class FavoriteStore: ObservableObject {
     }
 
     private func save() {
+        // Siri knows the saved tunnels by name.
+        defer { TunnelShortcuts.updateAppShortcutParameters() }
         guard let url = Self.fileURL else { return }
         do {
             try JSONEncoder().encode(favorites).write(to: url, options: .atomic)

@@ -11,6 +11,7 @@
 //      -debugPlus YES              behave as with Stengt tunnel+
 //      -debugNoAds YES             no consent form and no ads
 //      -debugLive YES              made-up reactions on the tunnel screen, and no connection
+//      -debugAsk <name>            what Siri answers about a tunnel, or about the saved ones with "mine"
 //
 
 import Foundation
@@ -24,6 +25,7 @@ enum DebugLaunch {
     static var plus: Bool { UserDefaults.standard.bool(forKey: "debugPlus") }
     static var noAds: Bool { UserDefaults.standard.bool(forKey: "debugNoAds") }
     static var live: Bool { UserDefaults.standard.bool(forKey: "debugLive") }
+    static var ask: String? { UserDefaults.standard.string(forKey: "debugAsk") }
 #else
     static let tab = 0
     static let tunnel: String? = nil

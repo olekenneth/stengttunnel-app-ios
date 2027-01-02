@@ -35,6 +35,7 @@ final class TunnelStore: ObservableObject {
 
     private let api = APIClient.shared
     private let refreshInterval: TimeInterval = 60
+    private let siriTimeout: TimeInterval = 8
     private let registerMaxAge: TimeInterval = 6 * 60 * 60
     private var registerCheckedAt: Date?
     private var users = Set<String>()
@@ -166,6 +167,46 @@ final class TunnelStore: ObservableObject {
         // Shown as "Status per 14:05": the server's own time.
         status.asOf = snapshot.response.asOf
         return status
+    }
+
+    // MARK: - For Siri
+
+    /// Loads the register when there is none on the device, as when Siri is used before the app is opened.
+    func loadRegisterIfMissing() async {
+        if tunnels.isEmpty {
+            await refreshRegisterIfNeeded()
+        }
+    }
+
+    /// The status right now, fetched if the last answer is more than a minute old. Gives up sooner than
+    /// `refresh`, since someone is waiting for Siri. What is not known is unknown, never open.
+    func statusForSiri(_ slugs: [String]) async -> [String: TunnelStatus] {
+        await loadRegisterIfMissing()
+        let isRecent = snapshot.map { Date().timeIntervalSince($0.fetchedAt) < refreshInterval } ?? false
+        if !isRecent {
+            do {
+                snapshot = try await api.now(timeout: siriTimeout)
+                failed = false
+            } catch {
+                failed = true
+                print("Could not fetch the status: \(error.localizedDescription)")
+            }
+        }
+        clock = Date()
+
+        var result: [String: TunnelStatus] = [:]
+        for slug in slugs {
+            if bySlug[slug] != nil || snapshot?.response.tunnels[slug] != nil {
+                let current = status(for: slug)
+                result[slug] = current.kind == .loading ? .unknown(asOf: nil) : current
+            } else if !failed, let old = try? await api.legacy(slug: slug, timeout: siriTimeout) {
+                // A favourite the register does not have.
+                result[slug] = .legacy(old.status)
+            } else {
+                result[slug] = .unknown(asOf: nil)
+            }
+        }
+        return result
     }
 
     /// Tunnels that are closed or partly closed now: fresh closures (newest first), and the long-running ones.

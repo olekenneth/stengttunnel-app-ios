@@ -46,11 +46,14 @@ struct APIClient {
         slug.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? slug
     }
 
-    private func get(_ path: String, etag: String? = nil) async throws -> (Data, HTTPURLResponse) {
+    private func get(_ path: String, etag: String? = nil, timeout: TimeInterval? = nil) async throws -> (Data, HTTPURLResponse) {
         var request = URLRequest(url: try url(path))
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         if let etag {
             request.setValue(etag, forHTTPHeaderField: "If-None-Match")
+        }
+        if let timeout {
+            request.timeoutInterval = timeout
         }
         let (data, response) = try await session.data(for: request)
         guard let http = response as? HTTPURLResponse else { throw APIError.badStatus(0) }
@@ -58,8 +61,8 @@ struct APIClient {
     }
 
     /// The live status of every tunnel that has something going on.
-    func now() async throws -> NowSnapshot {
-        let (data, http) = try await get("/v3/now")
+    func now(timeout: TimeInterval? = nil) async throws -> NowSnapshot {
+        let (data, http) = try await get("/v3/now", timeout: timeout)
         guard http.statusCode == 200 else { throw APIError.badStatus(http.statusCode) }
         return NowSnapshot(response: try decoder.decode(NowResponse.self, from: data), fetchedAt: Date())
     }
@@ -86,8 +89,8 @@ struct APIClient {
     }
 
     /// Statens vegvesen's messages for one tunnel, and the old API's own status.
-    func legacy(slug: String) async throws -> LegacyStatus {
-        let (data, http) = try await get("/" + slugPath(slug) + "/v2")
+    func legacy(slug: String, timeout: TimeInterval? = nil) async throws -> LegacyStatus {
+        let (data, http) = try await get("/" + slugPath(slug) + "/v2", timeout: timeout)
         guard http.statusCode == 200 else { throw APIError.badStatus(http.statusCode) }
         return try decoder.decode(LegacyStatus.self, from: data)
     }

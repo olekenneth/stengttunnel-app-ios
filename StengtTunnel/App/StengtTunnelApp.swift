@@ -20,9 +20,21 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 struct StengtTunnelApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
+    init() {
+        TunnelShortcuts.updateAppShortcutParameters()
+    }
+
     var body: some Scene {
         WindowGroup {
+#if DEBUG
+            if let question = DebugLaunch.ask {
+                SiriAnswerPreview(question: question)
+            } else {
+                RootView()
+            }
+#else
             RootView()
+#endif
         }
     }
 }

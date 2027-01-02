@@ -4,6 +4,7 @@ The iOS app for [stengttunnel.no](https://stengttunnel.no): is the tunnel open o
 
 - Status for every road tunnel in Norway, derived from Statens vegvesen's traffic messages.
 - Save your tunnels and see their status at a glance, also in CarPlay.
+- Ask Siri: "Ask Stengt tunnel about my tunnels", or about one tunnel by name. Also in Spotlight and the Shortcuts app.
 - Search by name, road or municipality, sort by distance, or find tunnels on the map.
 - Statens vegvesen's messages and the planned closures for each tunnel.
 - Stengt tunnel+ (a subscription) removes the ads, shows all your saved tunnels at once and lists what is closed now. One saved tunnel is free.
@@ -33,6 +34,7 @@ Open `Stengttunnel.xcodeproj` in Xcode, select a device or simulator, then build
 | `StengtTunnel/Store` | Stengt tunnel+ (StoreKit 2). |
 | `StengtTunnel/Ads` | AdMob banners and the consent flow. |
 | `StengtTunnel/CarPlay` | The CarPlay list. |
+| `StengtTunnel/Siri` | What Siri and the Shortcuts app can ask (App Intents). The phrases are in `Resources/AppShortcuts.xcstrings`. |
 
 The app reads `https://api.stengttunnel.no`: `/v3/tunnels` (the register), `/v3/now` (what is closed, about to close or reported closed) and `/{slug}/v2` (the message texts).
 

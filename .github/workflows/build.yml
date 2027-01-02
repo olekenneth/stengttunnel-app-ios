@@ -29,7 +29,7 @@ jobs:
   build:
     # Intel for now: the arm64 runners had no capacity. Switch back to macos-latest later.
     runs-on: macos-15-intel
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
     - name: Checkout code
@@ -95,6 +95,9 @@ jobs:
         shoot plus -debugNoAds YES -startTab 2
         shoot search-distance -debugNoAds YES -startSearch tunnel -startSort distance
         shoot home-with-plus -debugPlus YES
+        shoot siri-one -debugNoAds YES -debugAsk "Lærdal tunnelen"
+        shoot siri-mine -debugPlus YES -debugAsk mine
+        bundle=com.apple.shortcuts shoot siri-shortcuts-app || true
         cp "$data/Documents/favorites.data" screenshots/favorites-after.json
         grep -q '"sorgendalstunnelen"' screenshots/favorites-after.json
         grep -q '"almenningen-tunnel"' screenshots/favorites-after.json
