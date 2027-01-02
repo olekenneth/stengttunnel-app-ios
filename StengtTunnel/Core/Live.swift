@@ -103,8 +103,10 @@ enum LiveProtocol {
             guard let count = counts[reaction], count > 0 else { return [] }
             return Array(repeating: reaction, count: max(1, Int((Double(count) / Double(total) * emojis).rounded())))
         }.shuffled()
+        // Rounding can give one too many: the most common gives way, so every kind is there.
+        while order.count > most, let extra = order.lastIndex(of: top) { order.remove(at: extra) }
         if let first = order.firstIndex(of: top) { order.swapAt(0, first) }
-        return Array(order.prefix(most))
+        return order
     }
 
     static func topReaction(_ counts: [Reaction: Int]) -> Reaction? {
