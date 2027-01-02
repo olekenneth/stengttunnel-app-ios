@@ -17,6 +17,7 @@ struct HomeView: View {
     @ObservedObject private var favorites = FavoriteStore.shared
     @ObservedObject private var plus = PlusStore.shared
     @ObservedObject private var location = LocationManager.shared
+    @ObservedObject private var router = AppRouter.shared
 
     @State private var path: [String] = DebugLaunch.tunnel.map { [$0] } ?? []
     @State private var searchText = DebugLaunch.search ?? ""
@@ -68,6 +69,11 @@ struct HomeView: View {
             }
         }
         .tint(Theme.onSky)
+        .onChange(of: router.tunnel, initial: true) { _, slug in
+            guard let slug else { return }
+            path = [slug]
+            router.tunnel = nil
+        }
         .onAppear {
             if sort == .distance {
                 location.updateLocation()

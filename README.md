@@ -6,7 +6,8 @@ The iOS app for [stengttunnel.no](https://stengttunnel.no): is the tunnel open o
 - Save your tunnels and see their status at a glance, also in CarPlay.
 - Ask Siri: "Ask Stengt tunnel about my tunnels", or about one tunnel by name. Also in Spotlight and the Shortcuts app.
 - Search by name, road or municipality, sort by distance, or find tunnels on the map.
-- Statens vegvesen's messages and the planned closures for each tunnel.
+- Choose where you are going, and see the tunnels on the way in the order you pass them. Routes come from Apple Maps.
+- Statens vegvesen's messages and the planned closures for each tunnel, with a reminder before a closure if you want one.
 - Stengt tunnel+ (a subscription) removes the ads, shows all your saved tunnels at once and lists what is closed now. One saved tunnel is free.
 
 ## Getting started
@@ -28,8 +29,8 @@ Open `Stengttunnel.xcodeproj` in Xcode, select a device or simulator, then build
 
 | Folder | What it holds |
 | --- | --- |
-| `StengtTunnel/Core` | Models, the status rules, search and the favourites rule. Foundation only. |
-| `StengtTunnel/Data` | The API client, the stores for tunnels and favourites, the location. |
+| `StengtTunnel/Core` | Models, the status rules, search, the tunnels along a route, the favourites rule and the rules for reminders. Foundation only. |
+| `StengtTunnel/Data` | The API client, the stores for tunnels, favourites and reminders, the location, routes and places from Apple Maps. |
 | `StengtTunnel/UI` | The screens and the components (SwiftUI). |
 | `StengtTunnel/Store` | Stengt tunnel+ (StoreKit 2). |
 | `StengtTunnel/Ads` | AdMob banners and the consent flow. |

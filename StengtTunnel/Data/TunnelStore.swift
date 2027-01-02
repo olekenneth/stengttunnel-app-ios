@@ -85,6 +85,11 @@ final class TunnelStore: ObservableObject {
         async let register: Void = refreshRegisterIfNeeded()
         do {
             snapshot = try await api.now()
+#if DEBUG
+            if let slug = DebugLaunch.reminder {
+                snapshot?.response.tunnels[slug, default: TunnelNow()].planned = DebugLaunch.madeUpClosures()
+            }
+#endif
             failed = false
         } catch {
             failed = true
@@ -92,6 +97,9 @@ final class TunnelStore: ObservableObject {
         }
         await register
         clock = Date()
+        if !failed, let snapshot {
+            await ReminderStore.shared.reconcile(with: snapshot)
+        }
         // The messages come from another route than the status; without this they stay as they were when
         // the screen was opened, also after the closure is over.
         for slug in watched.keys where !orphans.contains(slug) {
@@ -150,6 +158,12 @@ final class TunnelStore: ObservableObject {
     }
 
     func status(for slug: String) -> TunnelStatus {
+#if DEBUG
+        if slug == DebugLaunch.closed {
+            let accident = OpenEvent(kind: "unplanned", scope: "whole", causeLabel: "Ulykke", start: clock.addingTimeInterval(-1800))
+            return StatusRules.derive(TunnelNow(open: [accident]), asOf: clock, now: clock)
+        }
+#endif
         // A favourite from the old API that the register does not have.
         if bySlug[slug] == nil, !tunnels.isEmpty, snapshot?.response.tunnels[slug] == nil {
             if let old = legacy[slug] {

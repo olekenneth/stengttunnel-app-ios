@@ -37,7 +37,7 @@ struct NowResponse: Decodable {
     let asOf: Date
     var ageSeconds: Int?
     var source: SourceInfo?
-    let tunnels: [String: TunnelNow]
+    var tunnels: [String: TunnelNow]
 }
 
 struct SourceInfo: Decodable, Equatable {
@@ -114,7 +114,7 @@ struct UserReports: Decodable, Equatable {
 
 /// A `/v3/now` answer with the time it was fetched.
 struct NowSnapshot {
-    let response: NowResponse
+    var response: NowResponse
     let fetchedAt: Date
 
     /// When the data was derived, on this device's clock. The server's
