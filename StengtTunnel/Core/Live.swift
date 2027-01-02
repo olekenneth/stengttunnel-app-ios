@@ -41,6 +41,10 @@ struct LiveState: Equatable {
     var watching: Int
     /// Reactions from the last half hour: the server's time in milliseconds, and which.
     var recent: [Entry]
+    /// Until when each who says they stand in the queue does so, in the server's milliseconds.
+    var marks: [Double] = []
+    /// The same for those of them who are near the tunnel.
+    var near: [Double] = []
 
     struct Entry: Equatable {
         var at: Double
@@ -76,6 +80,37 @@ enum LiveProtocol {
         #"{"t":"react","r":""# + reaction.rawValue + #""}"#
     }
 
+    /// The mark is on, for as long as it has left. Also sent again after every new connection.
+    static func here(_ marker: QueueMarker, now: Date) -> String {
+        let left = Int(min(marker.until.timeIntervalSince(now), QueueMarker.duration) * 1000)
+        let since = Int(max(0, now.timeIntervalSince(marker.since)) * 1000)
+        return #"{"t":"here","on":true,"near":\#(marker.near),"left":\#(left),"since":\#(since)}"#
+    }
+
+    /// The mark is off; `end` when it went by itself.
+    static func notHere(_ end: QueueMarker.End? = nil) -> String {
+        guard let end else { return #"{"t":"here","on":false,"near":false}"# }
+        return #"{"t":"here","on":false,"near":false,"why":"\#(end.rawValue)"}"#
+    }
+
+    /// The reactions that fly when the screen is opened, in the order they fly: a share of each, at most `most`,
+    /// and the most common first.
+    static func arrival(_ counts: [Reaction: Int], most: Int = 12) -> [Reaction] {
+        let total = counts.values.reduce(0, +)
+        guard total >= minShown, let top = topReaction(counts) else { return [] }
+        let emojis = Double(min(most, total))
+        var order = Reaction.allCases.flatMap { reaction -> [Reaction] in
+            guard let count = counts[reaction], count > 0 else { return [] }
+            return Array(repeating: reaction, count: max(1, Int((Double(count) / Double(total) * emojis).rounded())))
+        }.shuffled()
+        if let first = order.firstIndex(of: top) { order.swapAt(0, first) }
+        return Array(order.prefix(most))
+    }
+
+    static func topReaction(_ counts: [Reaction: Int]) -> Reaction? {
+        Reaction.allCases.filter { (counts[$0] ?? 0) > 0 }.max { (counts[$0] ?? 0) < (counts[$1] ?? 0) }
+    }
+
     /// Reads a message from the service. Unknown messages and unknown reactions are ignored.
     static func parse(_ text: String) -> LiveMessage? {
         guard let data = text.data(using: .utf8),
@@ -90,7 +125,14 @@ enum LiveProtocol {
                       let name = row[1] as? String, let reaction = Reaction(rawValue: name) else { return nil }
                 return LiveState.Entry(at: at, reaction: reaction)
             }
-            return .state(LiveState(now: now, watching: Int(number(object["watching"]) ?? 0), recent: recent))
+            let here = (object["here"] as? [[Any]] ?? []).compactMap { row -> (until: Double, near: Bool)? in
+                guard let until = number(row.first) else { return nil }
+                return (until, row.count > 1 && number(row[1]) == 1)
+            }
+            // A reaction alone is in `here` too, but is no queue; `marks` has only those who pressed the button.
+            let marks = (object["marks"] as? [Any])?.compactMap(number) ?? here.map(\.until)
+            return .state(LiveState(now: now, watching: Int(number(object["watching"]) ?? 0), recent: recent,
+                                    marks: marks, near: here.filter(\.near).map(\.until)))
         case "react":
             guard let name = object["r"] as? String, let reaction = Reaction(rawValue: name) else { return nil }
             return .react(reaction, count: max(1, Int(number(object["n"]) ?? 1)))
@@ -119,6 +161,9 @@ struct LiveSummary: Equatable {
     var total: Int
     /// The others who have the tunnel open.
     var others: Int
+    /// Those who say they stand in the queue, and how many of them are near the tunnel.
+    var queueing: Int
+    var near: Int
 
     init(state: LiveState, serverNow: Double) {
         var counts: [Reaction: Int] = [:]
@@ -128,15 +173,20 @@ struct LiveSummary: Equatable {
         self.counts = counts
         total = counts.values.reduce(0, +)
         others = max(0, state.watching - 1)
+        queueing = state.marks.filter { $0 > serverNow }.count
+        near = state.near.filter { $0 > serverNow }.count
     }
 
     /// The count on a reaction's button, or nil when it is not to be shown.
     func count(_ reaction: Reaction) -> Int? {
-        guard total >= LiveProtocol.minShown, let count = counts[reaction], count > 0 else { return nil }
+        guard showsReactions, let count = counts[reaction], count > 0 else { return nil }
         return count
     }
 
+    var showsReactions: Bool { total >= LiveProtocol.minShown }
     var showsWatching: Bool { others >= LiveProtocol.minShown }
+    var showsQueueing: Bool { queueing >= LiveProtocol.minShown }
+    var showsNear: Bool { showsQueueing && near >= LiveProtocol.minShown }
 }
 
 /// Our own reaction flies when the button is tapped, so its echo from the service is skipped once.

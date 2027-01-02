@@ -88,6 +88,14 @@ struct APIClient {
         }
     }
 
+    /// How many have looked at the tunnel in the apps in the last two minutes. Only used for the cars in the live card.
+    func activity(slug: String) async throws -> Int {
+        struct Activity: Decodable { var users: Int }
+        let (data, http) = try await get("/v3/activity/" + slugPath(slug))
+        guard http.statusCode == 200 else { throw APIError.badStatus(http.statusCode) }
+        return try decoder.decode(Activity.self, from: data).users
+    }
+
     /// Statens vegvesen's messages for one tunnel, and the old API's own status.
     func legacy(slug: String, timeout: TimeInterval? = nil) async throws -> LegacyStatus {
         let (data, http) = try await get("/" + slugPath(slug) + "/v2", timeout: timeout)

@@ -197,6 +197,17 @@
         }
       }
     },
+    "%lld in the queue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld står i kø"
+          }
+        }
+      }
+    },
     "%lld min" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -204,6 +215,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld min"
+          }
+        }
+      }
+    },
+    "%lld near" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld nær"
           }
         }
       }
@@ -382,6 +404,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Omtrent %1$@ og %2$@"
+          }
+        }
+      }
+    },
+    "About the numbers" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om tallene"
           }
         }
       }
@@ -961,6 +994,39 @@
         }
       }
     },
+    "I am a passenger" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeg er passasjer"
+          }
+        }
+      }
+    },
+    "In the queue here" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Står i kø her"
+          }
+        }
+      }
+    },
+    "In the queue here (undo)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Står i kø her (angre)"
+          }
+        }
+      }
+    },
     "Is %@ closed?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -968,6 +1034,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Er %@ stengt?"
+          }
+        }
+      }
+    },
+    "It looks like you are moving. Are you a passenger?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det ser ut som du er i bevegelse. Er du passasjer?"
           }
         }
       }
@@ -1012,17 +1089,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bare for lette kjøretøy"
-          }
-        }
-      }
-    },
-    "Live" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live"
           }
         }
       }
@@ -1393,10 +1459,16 @@
     "Open again" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpent igjen"
+            "value" : "Åpent"
           }
         }
       }
@@ -2609,6 +2681,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "år"
+          }
+        }
+      }
+    },
+    "You" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du"
           }
         }
       }

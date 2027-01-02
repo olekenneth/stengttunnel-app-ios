@@ -19,6 +19,8 @@ final class LiveTests: XCTestCase {
         XCTAssertEqual(state.watching, 4)
         // A reaction this version does not know is left out, not an error.
         XCTAssertEqual(state.recent.map(\.reaction), [.frustrert, .lettet])
+        XCTAssertEqual(state.marks, [1_798_203_600_000])
+        XCTAssertEqual(state.near, [1_798_203_600_000])
     }
 
     func testReadsAnEmptyState() {

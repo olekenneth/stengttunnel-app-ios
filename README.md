@@ -9,6 +9,7 @@ The iOS app for [stengttunnel.no](https://stengttunnel.no): is the tunnel open o
 - Choose where you are going, and see the tunnels on the way in the order you pass them. Routes come from Apple Maps.
 - Statens vegvesen's messages and the planned closures for each tunnel, with a reminder before a closure if you want one.
 - How long each tunnel usually is closed, how often it closes and why, the planned detours and the tunnels nearby.
+- Live on each tunnel's screen, as on the website: reactions, "In the queue here", and how many are watching. The position is only used on the device.
 - Stengt tunnel+ (a subscription) removes the ads, shows all your saved tunnels at once and lists what is closed now. One saved tunnel is free.
 
 ## Getting started

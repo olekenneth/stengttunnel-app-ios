@@ -94,6 +94,7 @@ jobs:
         shoot tunnel-frequency -debugNoAds YES -startScroll 0.65 -startTunnel oslofjordtunnelen
         shoot tunnel-nearby -debugPlus YES -startScroll 1 -startTunnel oslofjordtunnelen
         shoot tunnel-live -debugNoAds YES -debugLive YES -startTunnel hammersborgtunnelen
+        shoot tunnel-queue -debugNoAds YES -debugLive YES -debugQueue YES -startTunnel hammersborgtunnelen
         shoot search -debugNoAds YES -startSearch oslo
         shoot map -debugNoAds YES -startTab 1
         shoot map-zoomed-out -debugNoAds YES -startTab 1 -startMapSpan 12
