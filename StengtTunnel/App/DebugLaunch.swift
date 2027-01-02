@@ -14,6 +14,7 @@
 //      -debugPlus YES              behave as with Stengt tunnel+
 //      -debugNoAds YES             no consent form and no ads
 //      -debugLive YES              made-up reactions on the tunnel screen, and no connection
+//      -debugAsk <name>            what Siri answers about a tunnel, or about the saved ones with "mine"
 //      -debugReminder <slug>       made-up planned closures for a tunnel, a reminder before the first, and the
 //                                  tunnel opened as from the notification, scrolled to the end
 //
@@ -40,6 +41,7 @@ enum DebugLaunch {
     static var plus: Bool { UserDefaults.standard.bool(forKey: "debugPlus") }
     static var noAds: Bool { UserDefaults.standard.bool(forKey: "debugNoAds") }
     static var live: Bool { UserDefaults.standard.bool(forKey: "debugLive") }
+    static var ask: String? { UserDefaults.standard.string(forKey: "debugAsk") }
     static var reminder: String? { UserDefaults.standard.string(forKey: "debugReminder") }
 
     /// Two nights in a row at 22:00, three days ahead.

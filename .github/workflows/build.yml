@@ -98,6 +98,9 @@ jobs:
         shoot plus -debugNoAds YES -startTab 2
         shoot search-distance -debugNoAds YES -startSearch tunnel -startSort distance
         shoot home-with-plus -debugPlus YES
+        shoot siri-one -debugNoAds YES -debugAsk "Lærdal tunnelen"
+        shoot siri-mine -debugPlus YES -debugAsk mine
+        shoot siri-mine-free -debugNoAds YES -debugAsk mine
         shoot reminder -debugNoAds YES -startTab 1 -debugReminder laerdalstunnelen
         cp "$data/Documents/favorites.data" screenshots/favorites-after.json
         grep -q '"sorgendalstunnelen"' screenshots/favorites-after.json

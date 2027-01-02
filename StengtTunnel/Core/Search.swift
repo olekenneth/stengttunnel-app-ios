@@ -36,6 +36,27 @@ enum TunnelSearch {
         return starts + contains
     }
 
+    /// Tunnels that someone says the name of. The whole name wins, then how it starts, then a part of it. Without
+    /// any of those "tunnel" is left out, so "Lærdal tunnelen" finds "Lærdalstunnelen".
+    static func named(_ tunnels: [Tunnel], query: String) -> [Tunnel] {
+        let q = key(query)
+        guard !q.isEmpty else { return [] }
+        let keyed = tunnels.map { (tunnel: $0, key: key($0.name)) }
+        func match(_ q: String) -> [Tunnel] {
+            for test in [{ $0 == q }, { $0.hasPrefix(q) }, { $0.contains(q) }] as [(String) -> Bool] {
+                let found = keyed.filter { test($0.key) }
+                if !found.isEmpty { return found.map(\.tunnel) }
+            }
+            return []
+        }
+        let found = match(q)
+        guard found.isEmpty else { return found }
+        for ending in ["tunnelen", "tunnel"] where q.hasSuffix(ending) && q.count > ending.count {
+            return match(String(q.dropLast(ending.count)))
+        }
+        return []
+    }
+
     /// Alphabetical the Norwegian way (æ, ø, å last).
     static func sortedByName(_ tunnels: [Tunnel]) -> [Tunnel] {
         let locale = Locale(identifier: "nb")

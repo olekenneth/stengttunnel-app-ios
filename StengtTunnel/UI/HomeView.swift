@@ -5,6 +5,7 @@
 //  The first screen: search, your tunnels, and what is closed now.
 //
 
+import AppIntents
 import SwiftUI
 
 enum SortOption: Hashable {
@@ -24,6 +25,8 @@ struct HomeView: View {
     @State private var sort: SortOption = DebugLaunch.sortByDistance ? .distance : .name
     @State private var showPlus = false
     @State private var showLong = false
+    /// Until the tip about Siri is closed.
+    @AppStorage("showsSiriTip") private var showsSiriTip = true
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -117,6 +120,11 @@ struct HomeView: View {
                         showPlus = true
                     }
                     .plainRow()
+                }
+                if showsSiriTip {
+                    // Empty in a build without a signing team, as in CI: iOS does not register its shortcuts.
+                    SiriTipView(intent: CheckMyTunnelsIntent(), isVisible: $showsSiriTip)
+                        .plainRow()
                 }
             }
         } header: {

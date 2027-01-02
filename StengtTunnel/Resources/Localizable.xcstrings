@@ -52,6 +52,28 @@
         }
       }
     },
+    "%@ is closed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ er stengt."
+          }
+        }
+      }
+    },
+    "%@ is closing soon." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ stenger snart."
+          }
+        }
+      }
+    },
     "%@ is open (%@)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -65,6 +87,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ er åpen (kl. %2$@)"
+          }
+        }
+      }
+    },
+    "%@ is open." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ er åpen."
           }
         }
       }
@@ -99,6 +132,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@: ett løp stenger %2$@"
+          }
+        }
+      }
+    },
+    "%@ is partly closed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ er delvis stengt."
+          }
+        }
+      }
+    },
+    "%@ is probably closed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ er trolig stengt."
+          }
+        }
+      }
+    },
+    "%@ to %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ til %@"
           }
         }
       }
@@ -197,6 +263,17 @@
         }
       }
     },
+    "All your %lld tunnels are open." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle de %lld tunnelene dine er åpne."
+          }
+        }
+      }
+    },
     "All your tunnels at once" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -241,6 +318,17 @@
         }
       }
     },
+    "Both of your tunnels are open." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begge tunnelene dine er åpne."
+          }
+        }
+      }
+    },
     "Buy Stengt tunnel+" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -270,6 +358,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Avbryt"
+          }
+        }
+      }
+    },
+    "Check ${tunnel}" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sjekk ${tunnel}"
+          }
+        }
+      }
+    },
+    "Check a tunnel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sjekk en tunnel"
+          }
+        }
+      }
+    },
+    "Check my tunnels" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sjekk tunnelene mine"
           }
         }
       }
@@ -661,6 +782,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Min posisjon"
+          }
+        }
+      }
+    },
+    "My tunnels" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnelene mine"
           }
         }
       }
@@ -1199,6 +1331,28 @@
         }
       }
     },
+    "Says whether a tunnel is open or closed right now." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sier om en tunnel er åpen eller stengt akkurat nå."
+          }
+        }
+      }
+    },
+    "Says which of your saved tunnels are open and closed right now." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sier hvilke av de lagrede tunnelene dine som er åpne og stengt akkurat nå."
+          }
+        }
+      }
+    },
     "Search for a tunnel" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1497,6 +1651,17 @@
         }
       }
     },
+    "The other %lld are open." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De andre %lld er åpne."
+          }
+        }
+      }
+    },
     "The purchase failed" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1519,6 +1684,17 @@
         }
       }
     },
+    "The status of %@ is unknown right now." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statusen for %@ er ukjent akkurat nå."
+          }
+        }
+      }
+    },
     "The status of each tunnel is free, and stays free, on the tunnel's own screen." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1526,6 +1702,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Status for hver enkelt tunnel er og blir gratis på tunnelens egen side."
+          }
+        }
+      }
+    },
+    "The status of your other tunnels is shown with Stengt tunnel+." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statusen for de andre tunnelene dine vises med Stengt tunnel+."
+          }
+        }
+      }
+    },
+    "The status of your tunnels is unknown right now. Try again in a moment." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statusen for tunnelene dine er ukjent akkurat nå. Prøv igjen om litt."
           }
         }
       }
@@ -1684,6 +1882,17 @@
         }
       }
     },
+    "Tunnel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnel"
+          }
+        }
+      }
+    },
     "Tunnels" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1805,6 +2014,17 @@
         }
       }
     },
+    "Which tunnel?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvilken tunnel?"
+          }
+        }
+      }
+    },
     "year" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1812,6 +2032,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "år"
+          }
+        }
+      }
+    },
+    "You have no saved tunnels. Save a tunnel in the app first." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har ingen lagrede tunneler. Lagre en tunnel i appen først."
           }
         }
       }

@@ -13,6 +13,10 @@
 		30CC235C8F2CA36507F54BC3 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7EA31BC8FA3E4B8895DBE5 /* HomeView.swift */; };
 		3939408ED078760931B82686 /* DebugLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97329D8B0B7532A31FF0990B /* DebugLaunch.swift */; };
 		3A50C68123F05DC657DE6FDA /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1148132EFB0BDBEE505E8B /* Theme.swift */; };
+		5A1E0C3D72B94F60A3000001 /* SpokenStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1E0C3D72B94F60A3000002 /* SpokenStatus.swift */; };
+		5A1E0C3D72B94F60A3000003 /* TunnelIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1E0C3D72B94F60A3000004 /* TunnelIntents.swift */; };
+		5A1E0C3D72B94F60A3000005 /* SiriAnswer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1E0C3D72B94F60A3000006 /* SiriAnswer.swift */; };
+		5A1E0C3D72B94F60A3000007 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5A1E0C3D72B94F60A3000008 /* AppShortcuts.xcstrings */; };
 		7C2E4B1A60D84F39B2000009 /* PlaceSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2E4B1A60D84F39B200000A /* PlaceSheet.swift */; };
 		7C2E4B1A60D84F39B2000007 /* RouteScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2E4B1A60D84F39B2000008 /* RouteScreen.swift */; };
 		7C2E4B1A60D84F39B2000005 /* PlaceSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2E4B1A60D84F39B2000006 /* PlaceSearch.swift */; };
@@ -95,6 +99,10 @@
 		C228E7464F9138EAFE17DD2C /* TunnelStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TunnelStore.swift; sourceTree = "<group>"; };
 		C5AF3838863FFAC01B410BDE /* StatusViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StatusViews.swift; sourceTree = "<group>"; };
 		CA1148132EFB0BDBEE505E8B /* Theme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		5A1E0C3D72B94F60A3000002 /* SpokenStatus.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpokenStatus.swift; sourceTree = "<group>"; };
+		5A1E0C3D72B94F60A3000004 /* TunnelIntents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TunnelIntents.swift; sourceTree = "<group>"; };
+		5A1E0C3D72B94F60A3000006 /* SiriAnswer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SiriAnswer.swift; sourceTree = "<group>"; };
+		5A1E0C3D72B94F60A3000008 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		CEB2279D5943CD7296C223D7 /* Status.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Status.swift; sourceTree = "<group>"; };
 		D3C0A3E959D53450B6BE37F6 /* FavoriteStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FavoriteStore.swift; sourceTree = "<group>"; };
 		D6D1B8E76EB6429E61C20C81 /* APIClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
@@ -120,10 +128,21 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		5A1E0C3D72B94F60A3000009 /* Siri */ = {
+			isa = PBXGroup;
+			children = (
+				5A1E0C3D72B94F60A3000006 /* SiriAnswer.swift */,
+				5A1E0C3D72B94F60A3000004 /* TunnelIntents.swift */,
+			);
+			name = Siri;
+			path = Siri;
+			sourceTree = "<group>";
+		};
 		039A086F36860CE8FF9D9D48 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
 				C0F51078F1694AA23BB01EE0 /* Assets.xcassets */,
+				5A1E0C3D72B94F60A3000008 /* AppShortcuts.xcstrings */,
 				9393CFAD01055999AB5D53CD /* InfoPlist.xcstrings */,
 				F782DE5E668784083C670562 /* Localizable.xcstrings */,
 			);
@@ -162,6 +181,7 @@
 				039A086F36860CE8FF9D9D48 /* Resources */,
 				5125C4641A06186E8257D051 /* Store */,
 				2D8E205CD5063ECFC5EBD950 /* UI */,
+				5A1E0C3D72B94F60A3000009 /* Siri */,
 			);
 			name = StengtTunnel;
 			path = StengtTunnel;
@@ -259,6 +279,7 @@
 				5E1A7C3090B24D6F8A110002 /* Reminders.swift */,
 				7C2E4B1A60D84F39B2000002 /* RouteMatch.swift */,
 				5C3F7F2928459123D9B92880 /* Search.swift */,
+				5A1E0C3D72B94F60A3000002 /* SpokenStatus.swift */,
 				CEB2279D5943CD7296C223D7 /* Status.swift */,
 				C133D90D77C2DD41B0288EAF /* StatusText.swift */,
 			);
@@ -334,6 +355,7 @@
 			files = (
 				2B685FFEC60BD8B46CDC6A65 /* Assets.xcassets in Resources */,
 				A648F6F317C674C771435B88 /* InfoPlist.xcstrings in Resources */,
+				5A1E0C3D72B94F60A3000007 /* AppShortcuts.xcstrings in Resources */,
 				75051AC8B96A8107AE21EF3A /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -379,6 +401,9 @@
 				7C2E4B1A60D84F39B2000003 /* RoutePlanner.swift in Sources */,
 				7C2E4B1A60D84F39B2000001 /* RouteMatch.swift in Sources */,
 				8B469BD5FC286E71FA64D4BE /* LiveCard.swift in Sources */,
+				5A1E0C3D72B94F60A3000001 /* SpokenStatus.swift in Sources */,
+				5A1E0C3D72B94F60A3000003 /* TunnelIntents.swift in Sources */,
+				5A1E0C3D72B94F60A3000005 /* SiriAnswer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
