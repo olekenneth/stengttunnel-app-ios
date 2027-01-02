@@ -8,6 +8,7 @@ The iOS app for [stengttunnel.no](https://stengttunnel.no): is the tunnel open o
 - Search by name, road or municipality, sort by distance, or find tunnels on the map.
 - Choose where you are going, and see the tunnels on the way in the order you pass them. Routes come from Apple Maps.
 - Statens vegvesen's messages and the planned closures for each tunnel, with a reminder before a closure if you want one.
+- How long each tunnel usually is closed, how often it closes and why, the planned detours and the tunnels nearby.
 - Stengt tunnel+ (a subscription) removes the ads, shows all your saved tunnels at once and lists what is closed now. One saved tunnel is free.
 
 ## Getting started
@@ -38,6 +39,8 @@ Open `Stengttunnel.xcodeproj` in Xcode, select a device or simulator, then build
 | `StengtTunnel/Siri` | What Siri and the Shortcuts app can ask (App Intents). The phrases are in `Resources/AppShortcuts.xcstrings`. |
 
 The app reads `https://api.stengttunnel.no`: `/v3/tunnels` (the register), `/v3/now` (what is closed, about to close or reported closed) and `/{slug}/v2` (the message texts).
+
+The history, the detours and the tunnels nearby come from files on `https://stengttunnel.no` that the website builds every hour: `/data/t/{slug}.json`, `/data/home.json` (`seriesStart`) and `/nedlasting/fylke/{county}/stenginger.csv`. If one of them moves or changes, the app leaves those cards out and the status is not affected.
 
 ### Tests
 

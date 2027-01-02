@@ -89,6 +89,10 @@ jobs:
 
         shoot home -debugNoAds YES
         shoot tunnel -debugNoAds YES -startTunnel hammersborgtunnelen
+        shoot tunnel-closed -debugNoAds YES -debugClosed helltunnelen -startTunnel helltunnelen
+        shoot tunnel-duration -debugNoAds YES -startScroll 0.3 -startTunnel oslofjordtunnelen
+        shoot tunnel-frequency -debugNoAds YES -startScroll 0.65 -startTunnel oslofjordtunnelen
+        shoot tunnel-nearby -debugPlus YES -startScroll 1 -startTunnel oslofjordtunnelen
         shoot tunnel-live -debugNoAds YES -debugLive YES -startTunnel hammersborgtunnelen
         shoot search -debugNoAds YES -startSearch oslo
         shoot map -debugNoAds YES -startTab 1
@@ -102,14 +106,15 @@ jobs:
         shoot siri-one -debugNoAds YES -debugAsk "Lærdal tunnelen"
         shoot siri-mine -debugPlus YES -debugAsk mine
         shoot siri-mine-free -debugNoAds YES -debugAsk mine
-        shoot reminder -debugNoAds YES -startTab 1 -debugReminder laerdalstunnelen
+        shoot reminder -debugNoAds YES -startTab 1 -startScroll 0.3 -debugReminder laerdalstunnelen
         cp "$data/Documents/favorites.data" screenshots/favorites-after.json
         grep -q '"sorgendalstunnelen"' screenshots/favorites-after.json
         grep -q '"almenningen-tunnel"' screenshots/favorites-after.json
         xcrun simctl ui "$device" appearance dark
         shoot route-dark -debugPlus YES -startTab 3 -startRoute "Bergen,60.3913,5.3221/Stavanger,58.9700,5.7331"
+        shoot tunnel-frequency-dark -debugNoAds YES -startScroll 0.65 -startTunnel oslofjordtunnelen
         shoot home-dark -debugNoAds YES
-        shoot reminder-dark -debugNoAds YES -startTab 1 -debugReminder laerdalstunnelen
+        shoot reminder-dark -debugNoAds YES -startTab 1 -startScroll 0.3 -debugReminder laerdalstunnelen
 
     - name: Build as for release
       run: |
