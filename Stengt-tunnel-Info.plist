@@ -22,7 +22,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>To help you find the closest roads, we need access to your location. Your location data remains private, used only on your device and never shared externally.</string>
+	<string>To help you find the closest tunnels, we need access to your location. It is used only on your device, except when you ask for a route from your position: then it is sent to Apple Maps to find the way.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>
