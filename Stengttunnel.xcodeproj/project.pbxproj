@@ -22,6 +22,7 @@
 		7C2E4B1A60D84F39B2000005 /* PlaceSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2E4B1A60D84F39B2000006 /* PlaceSearch.swift */; };
 		7C2E4B1A60D84F39B2000003 /* RoutePlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2E4B1A60D84F39B2000004 /* RoutePlanner.swift */; };
 		7C2E4B1A60D84F39B2000001 /* RouteMatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2E4B1A60D84F39B2000002 /* RouteMatch.swift */; };
+		7C2E4B1A60D84F39B20000F1 /* MapSpread.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2E4B1A60D84F39B20000F2 /* MapSpread.swift */; };
 		4F0141F38F3A7279713E1E83 /* PlusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB925F6C38F735DC25662564 /* PlusView.swift */; };
 		527DF32CE714599D219BC02D /* CarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AC4C050BA8F02F4ED696B40 /* CarPlaySceneDelegate.swift */; };
 		57539D99ABBF9C453166E156 /* PlusStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B08FCFFBF06CBFA0E0A40E1 /* PlusStore.swift */; };
@@ -90,6 +91,7 @@
 		7C2E4B1A60D84F39B2000006 /* PlaceSearch.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlaceSearch.swift; sourceTree = "<group>"; };
 		7C2E4B1A60D84F39B2000004 /* RoutePlanner.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RoutePlanner.swift; sourceTree = "<group>"; };
 		7C2E4B1A60D84F39B2000002 /* RouteMatch.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RouteMatch.swift; sourceTree = "<group>"; };
+		7C2E4B1A60D84F39B20000F2 /* MapSpread.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MapSpread.swift; sourceTree = "<group>"; };
 		B010DE1E2C49AA28000736B3 /* Stengt-tunnel-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Stengt-tunnel-Info.plist"; sourceTree = SOURCE_ROOT; };
 		B08428BE2C6103E900EF23ED /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		B0C85D032A7A4FF1004EC4B8 /* Stengt tunnel.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Stengt tunnel.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -278,6 +280,7 @@
 				A18A9E6580C77C6C5E11A8D8 /* Models.swift */,
 				5E1A7C3090B24D6F8A110002 /* Reminders.swift */,
 				7C2E4B1A60D84F39B2000002 /* RouteMatch.swift */,
+				7C2E4B1A60D84F39B20000F2 /* MapSpread.swift */,
 				5C3F7F2928459123D9B92880 /* Search.swift */,
 				5A1E0C3D72B94F60A3000002 /* SpokenStatus.swift */,
 				CEB2279D5943CD7296C223D7 /* Status.swift */,
@@ -400,6 +403,7 @@
 				7C2E4B1A60D84F39B2000005 /* PlaceSearch.swift in Sources */,
 				7C2E4B1A60D84F39B2000003 /* RoutePlanner.swift in Sources */,
 				7C2E4B1A60D84F39B2000001 /* RouteMatch.swift in Sources */,
+				7C2E4B1A60D84F39B20000F1 /* MapSpread.swift in Sources */,
 				8B469BD5FC286E71FA64D4BE /* LiveCard.swift in Sources */,
 				5A1E0C3D72B94F60A3000001 /* SpokenStatus.swift in Sources */,
 				5A1E0C3D72B94F60A3000003 /* TunnelIntents.swift in Sources */,

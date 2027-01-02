@@ -20,7 +20,9 @@ struct MapScreen: View {
     /// More markers than this at once makes the map slow and unreadable.
     private static let maxMarkers = 80
 
-    @State private var position = MapCameraPosition.userLocation(fallback: .region(MapScreen.fallback))
+    @State private var position = DebugLaunch.mapSpan.map {
+        .region(MKCoordinateRegion(center: MapScreen.fallback.center, span: MKCoordinateSpan(latitudeDelta: $0, longitudeDelta: $0)))
+    } ?? MapCameraPosition.userLocation(fallback: .region(MapScreen.fallback))
     @State private var region = MapScreen.fallback
     @State private var selected: String?
 
@@ -65,7 +67,7 @@ struct MapScreen: View {
         }
     }
 
-    /// The tunnels inside the visible part of the map, the ones nearest the centre first.
+    /// The tunnels inside the visible part of the map, spread over it when there are too many to show them all.
     private var visible: [Tunnel] {
         let latRange = (region.center.latitude - region.span.latitudeDelta / 2)...(region.center.latitude + region.span.latitudeDelta / 2)
         let lonRange = (region.center.longitude - region.span.longitudeDelta / 2)...(region.center.longitude + region.span.longitudeDelta / 2)
@@ -73,14 +75,9 @@ struct MapScreen: View {
             guard let lat = tunnel.lat, let lon = tunnel.lon else { return false }
             return latRange.contains(lat) && lonRange.contains(lon)
         }
-        if inside.count > Self.maxMarkers {
-            let center = region.center
-            // With Stengt tunnel+ the ones that are not open are never left out.
-            func rank(_ tunnel: Tunnel) -> Double {
-                let distance = Geo.distance(lat1: center.latitude, lon1: center.longitude, lat2: tunnel.lat ?? 0, lon2: tunnel.lon ?? 0)
-                return plus.isActive && store.now(for: tunnel.slug) != nil && store.status(for: tunnel.slug).kind != .open ? -1 / (1 + distance) : distance
-            }
-            inside = Array(inside.map { (tunnel: $0, rank: rank($0)) }.sorted { $0.rank < $1.rank }.prefix(Self.maxMarkers).map(\.tunnel))
+        // With Stengt tunnel+ the ones that are not open go before the others.
+        inside = MapSpread.pick(inside, max: Self.maxMarkers) { tunnel in
+            plus.isActive && store.now(for: tunnel.slug) != nil && store.status(for: tunnel.slug).kind != .open
         }
         // The selected one stays on the map also when it is among those left out.
         if let slug = selected, !inside.contains(where: { $0.slug == slug }), let tunnel = store.tunnel(slug), tunnel.lat != nil {

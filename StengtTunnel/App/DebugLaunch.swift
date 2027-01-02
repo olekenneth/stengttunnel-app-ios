@@ -5,6 +5,7 @@
 //  Launch arguments for development and screenshots, in debug builds only:
 //
 //      -startTab 1                 open on the map (0 tunnels, 1 map, 2 Stengt tunnel+, 3 route)
+//      -startMapSpan <degrees>     the map zoomed out to this many degrees around Oslofjordtunnelen (with -startTab 1)
 //      -startTunnel <slug>         open on a tunnel's own screen
 //      -startSearch <text>         open with a search
 //      -startSort distance         sort the search by distance
@@ -24,6 +25,7 @@ import Foundation
 enum DebugLaunch {
 #if DEBUG
     static var tab: Int { UserDefaults.standard.integer(forKey: "startTab") }
+    static var mapSpan: Double? { Double(UserDefaults.standard.string(forKey: "startMapSpan") ?? "") }
     static var tunnel: String? { UserDefaults.standard.string(forKey: "startTunnel") }
     static var search: String? { UserDefaults.standard.string(forKey: "startSearch") }
     static var sortByDistance: Bool { UserDefaults.standard.string(forKey: "startSort") == "distance" }
@@ -57,6 +59,7 @@ enum DebugLaunch {
     }
 #else
     static let tab = 0
+    static let mapSpan: Double? = nil
     static let tunnel: String? = nil
     static let search: String? = nil
     static let sortByDistance = false
