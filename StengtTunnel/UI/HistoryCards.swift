@@ -206,7 +206,7 @@ private struct CountBar: View {
                     .fill(Theme.line)
                     .overlay(alignment: .leading) {
                         Capsule()
-                            .fill(Theme.skyTop)
+                            .fill(Theme.link)
                             .frame(width: space.size.width * CGFloat(count) / CGFloat(max(1, most)))
                     }
             }
